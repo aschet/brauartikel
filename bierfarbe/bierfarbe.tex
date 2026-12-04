@@ -109,10 +109,10 @@ Schwarz & 60 \\
 
 Zur Bestimmung der Bierfarbe existieren mehrere Messskalen und Messverfahren. Die älteste, die davon noch in Gebrauch ist, heißt Lovibond Skala. Sie wurde vom Brauer Josep W. Lovibond ab 1885 zusammen mit einem Messgerät, dem Tintometer, entwickelt. Damit wird per visuellem Eindruck von einer Person eine aufbereitete Bierprobe mit verschieden gefärbten Glasscheiben verglichen, um einen Messwert zwischen 2 bis 70~°L (hell bis dunkel) zu ermitteln. Unterschiede in der menschlichen Wahrnehmung und verschiedene Umwelteinflüsse verfälschen das Messergebnis. \parencites{KrausWeyermann2021a}{Shellhammer2009}
 
-Im Jahr 1951 hat die \href{https://www.asbcnet.org}{American Society of Brewing Chemists (ASBC)} eine neue Analysemethode (Standard Reference Method) auf Basis des Spektralphotometers zusammen mit der SRM Skala, die an die Lovibond Skala gekoppelt ist, ratifiziert. Eine bedingte Konvertierung zwischen °L und SRM ist durch \autoref{eq:ltosrm} und \autoref{eq:srmtol} möglich. Die \href{https://europeanbreweryconvention.eu}{European Brewery Convention (EBC)} verwendet dieselbe Messmethode mit einer anderen Skala, bei der mit einem Spektralphotometer die Lichtabsorption einer Probe bei einer Wellenlänge von 430~nm durch eine 1~cm breite Quarzglasküvette gemessen wird. Die Probe kann dabei entweder ein entgastes Bier oder eine aus einem Malz durch das Kongressmaischeverfahren hergestellte Würzeprobe sein. Der 12,7-fache Logarithmus der gemessenen Absorption entspricht dabei einem Wert der SRM Skala und der 25-fache Logarithmus der Absorption einem Wert der EBC Skala. Daraus leitet sich der Zusammenhang von \autoref{eq:ebctosrm} ab. Das menschliche Auge kann Farbunterschiede ab 80~EBC nicht mehr wahrnehmen. Auch Messgeräte generieren darüber keine zuverlässigen Messwerte mehr. Dunkle Bierproben sind daher vor der Messung zu verdünnen. \parencites{KrausWeyermann2021a}{Shellhammer2009}
+Im Jahr 1951 hat die \href{https://www.asbcnet.org}{American Society of Brewing Chemists (ASBC)} eine neue Analysemethode (Standard Reference Method) auf Basis des Spektralphotometers zusammen mit der SRM Skala, die an die Lovibond Skala gekoppelt ist, ratifiziert. Eine bedingte Konvertierung zwischen °L und SRM ist durch \autoref{eq:ltosrm} und \autoref{eq:srmtol} möglich. Die \href{https://europeanbreweryconvention.eu}{European Brewery Convention (EBC)} verwendet dieselbe Messmethode mit einer anderen Skala, bei der mit einem Spektralphotometer die Lichtabsorption einer Probe bei einer Wellenlänge von 430~nm durch eine 1~cm breite Quarzglasküvette gemessen wird. Die Probe kann dabei entweder ein entgastes Bier oder eine aus einem Malz durch das Kongressmaischeverfahren hergestellte Würzeprobe sein. Die gemessene Absorbanz (der dekadische Logarithmus des Verhältnisses von eingestrahlter zu durchgelassener Lichtintensität) ergibt, mit 12,7 multipliziert, einen Wert der SRM Skala und, mit 25 multipliziert, einen Wert der EBC Skala. Daraus leitet sich der Zusammenhang von \autoref{eq:ebctosrm} ab. Das menschliche Auge kann Farbunterschiede ab 80~EBC nicht mehr wahrnehmen. Auch Messgeräte generieren darüber keine zuverlässigen Messwerte mehr. Dunkle Bierproben sind daher vor der Messung zu verdünnen. \parencites{KrausWeyermann2021a}{Shellhammer2009}
 
 \begin{equation}
-\textrm{°L} = 0,808 \cdot \SRM - 0,0083
+\textrm{°L} = 0,808 \cdot \SRM - 0,0083 \cdot \SRM^2
 \label{eq:ltosrm}
 \end{equation}
 
@@ -182,24 +182,24 @@ Nicht als Gleichung, sondern als Nomogramm, ist das Modell von \textcite[34]{Mos
 
 \subsection*{Daniels (1995)}
 
-In seinem Buch „\citetitle{Daniels1996}“ hat Daniels die Korrelation von SRM zu MCU in \autoref{table:mcudaniels} auf Basis von Messungen von kommerziellen und heimgebrauten Bieren mit bekannten Rezepten definiert \parencite[59]{Daniels1996}. Mit der Tabelle und \autoref{eq:mcubasis} ist der resultierende SRM Wert zu bestimmen. Die Daten von \autoref{table:mcudaniels} bilden ebenfalls die Grundlagen für die lineare Funktion in \autoref{eq:mcudaniels}, die Morey Daniels zuschreibt, und die Exponentialfunktion in \autoref{eq:mcudanielsdruey} von \textcite{Druey1998}. \textcite[10]{Holle2010} verwendet die gleichen Daten für Farbvorhersagen, berechnet die MCU jedoch nach \autoref{eq:mcuburch}.
+In seinem Buch „\citetitle{Daniels1996}“ hat Daniels die Korrelation von MCU zu SRM in \autoref{table:mcudaniels} auf Basis von Messungen von kommerziellen und heimgebrauten Bieren mit bekannten Rezepten definiert \parencite[59]{Daniels1996}. Mit der Tabelle und \autoref{eq:mcubasis} ist der resultierende SRM Wert zu bestimmen. Die Daten von \autoref{table:mcudaniels} bilden ebenfalls die Grundlagen für die lineare Funktion in \autoref{eq:mcudaniels}, die Morey Daniels zuschreibt, und die Exponentialfunktion in \autoref{eq:mcudanielsdruey} von \textcite{Druey1998}. \textcite[10]{Holle2010} verwendet die gleichen Daten für Farbvorhersagen, berechnet die MCU jedoch nach \autoref{eq:mcuburch}.
 
 \begin{table}[H]
 \centering
 \begin{tabular}{rrr}
 \toprule
-\multicolumn{1}{c}{\textbf{SRM}} & \multicolumn{1}{c}{\textbf{EBC}} & \multicolumn{1}{c}{\textbf{MCU}} \\
+\multicolumn{1}{c}{\textbf{MCU}} & \multicolumn{1}{c}{\textbf{SRM}} & \multicolumn{1}{c}{\textbf{EBC}} \\
 \midrule
-1–10 & 2–20 & 1–10 \\
-11–20 & 22–39 & 8–12 \\
-21–30 & 41–59 & 11–15 \\
-31–40 & 61–79 & 14–17 \\
-41–50 & 81–98 & 17–20 \\
-50–85 & 98–167 & 20–30 \\
->85 & >167 & >30 \\
+1–10 & 1–10 & 2–20 \\
+11–20 & 8–12 & 16–24 \\
+21–30 & 11–15 & 22–30 \\
+31–40 & 14–17 & 28–33 \\
+41–50 & 17–20 & 33–39 \\
+50–85 & 20–30 & 39–59 \\
+>85 & >30 & >59 \\
 \bottomrule
 \end{tabular}
-\caption{Korrelation von SRM und MCU \parencite[61]{Daniels1996}}
+\caption{Korrelation von MCU zu SRM \parencite[61]{Daniels1996}}
 \label{table:mcudaniels}
 \end{table}
 
@@ -325,10 +325,10 @@ Von der Weyermann Mälzerei wird die dem Hanghofer und Krüger Modell ähnliche 
 \begin{equation}
 \kstw \uebc = \begin{cases}
 0  & \text{für} \quad \text{Stammwürze} \le 7 \uplato, \\
-3  & \text{für} \quad 7 \uplato > \text{Stammwürze} \le 10 \uplato, \\
-5  & \text{für} \quad 10 \uplato > \text{Stammwürze} \le 15 \uplato, \\
-7  & \text{für} \quad 15 \uplato > \text{Stammwürze} \le 20 \uplato, \\
-10 & \text{für} \quad 20 \uplato > \text{Stammwürze}. \\
+3  & \text{für} \quad 7 \uplato < \text{Stammwürze} \le 10 \uplato, \\
+5  & \text{für} \quad 10 \uplato < \text{Stammwürze} \le 15 \uplato, \\
+7  & \text{für} \quad 15 \uplato < \text{Stammwürze} \le 20 \uplato, \\
+10 & \text{für} \quad 20 \uplato < \text{Stammwürze}. \\
 \end{cases}
 \label{eq:weyermannkstw}
 \end{equation}
