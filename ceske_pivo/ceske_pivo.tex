@@ -1,0 +1,354 @@
+% !TeX document-id = {d248dc61-e04c-4f1d-8f6e-9f3515e7f83d}
+% !TeX program = lualatex
+% !TeX TXS-program:bibliography = biber
+
+\documentclass[a4paper,parskip=half]{scrartcl}
+
+\usepackage[naustrian]{babel}
+\babelprovide[import]{czech}
+\usepackage[naustrian]{datetime2}
+\usepackage{csquotes}
+\usepackage{fontspec}
+\defaultfontfeatures{Renderer=HarfBuzz,Ligatures=NoCommon,Kerning=On}
+\setmainfont{Fira Sans}
+\setsansfont{Fira Sans}
+\setmonofont{Fira Mono}
+\usepackage{unicode-math}
+\setmathfont{Fira Math}
+\usepackage[version=4]{mhchem}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,}}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage[backend=biber,
+style=apa,
+sortcites=true]{biblatex}
+\usepackage[unicode,
+hidelinks,
+bookmarksopen=true,
+bookmarks=true,
+pdfauthor={Thomas Ascher},
+pdfusetitle]{hyperref}
+
+\addbibresource{ceske_pivo.bib}
+
+\title{České pivo: Normative Anforderungen und technologische Praxis}
+\author{Thomas Ascher <thomas.ascher@gmx.at>}
+\date{\DTMdate{2026-02-27}}
+
+\begin{document}
+
+\maketitle
+
+\section*{Einleitung}
+
+Auch wenn auf dem Gebiet des heutigen Tschechiens seit Jahrhunderten Bier gebraut wird, entwickelt sich der dort heute vorherrschende untergärige Bierstil -- der die zuvor verbreitete obergärige Brauweise weitgehend ablöste -- erst im ausgehenden 19. Jahrhundert \parencite{Basarova2010}. In Plzeň entsteht 1842 ein nach bayerischem Muster errichtetes, technisch fortschrittliches Brauhaus, in dem unter der Anleitung des Braumeisters Josef Groll und unter Verwendung aus Bayern stammender Rohstoffe die erste Charge jenes Biers eingebraut wird, das später als Pilsner Urquell weltbekannt werden sollte \parencite{Hlavacek1967}. Bereits ab 1853 gelangt dieses Bier nach Wien und ab 1871 wird es sogar bis nach Amerika exportiert \parencite{Hlavacek1967}. Im Jahr 2024 waren auf dem Gebiet der Tschechischen Republik 528 Mikrobrauereien und 44 industriell arbeitende Brauereien mit einem Gesamtausstoß von 21 Millionen Hektolitern tätig, wobei 14 seit über einem Jahrhundert produzierende Betriebe rund 75~\% dieser Menge verantworteten; zu diesen zählen unter anderem Staropramen, Gambrinus, Budějovický Budvar und Plzeňský Prazdroj \parencite{Vrana2025}. Mit dem Erlass der EU‑Verordnung 1014/2008 wurde für von diesen Brauereien auf traditionelle Art hergestellte untergärige Biere die Möglichkeit geschaffen, das EU‑Gütesiegel der geschützten geografischen Angabe (g.g.A.) České pivo, wie in \autoref{fig:siegel} dargestellt, zu führen \parencite{Olsovska2014}. Im Folgenden werden die Vorgaben an die Herstellung von České pivo angeführt und erläutert, wie diese sowohl hinsichtlich der Rohstoffauswahl als auch im Brauprozess umzusetzen sind.
+
+\begin{figure}
+	\centering
+	\includegraphics[width=5cm]{img_siegel.jpg}
+	\caption{Tschechisches Bier mit der g.g.A. České pivo (Ascher, 2026)}
+	\label{fig:siegel}
+\end{figure}
+
+\section*{Normen und gesetzliche Vorgaben}
+
+Die tschechische Verordnung Nr.~248/2018~Sb. definiert in den §§~16–20 Bier und bierbasierte Getränke und legt deren stoffliche Anforderungen, das Inverkehrbringen und die Kennzeichnung fest. Gemäß §~16 gilt Bier als Schaumgetränk, das durch Vergärung einer aus Malz, Wasser sowie unbehandeltem oder verarbeitetem Hopfen beziehungsweise aus Hopfenerzeugnissen bereiteten Würze entsteht. Bis zu einem Drittel des Extraktgewichts der ursprünglichen Würze darf durch andere Extraktlieferanten wie Zucker, Stärke, unvermälztes Getreide oder Reis ersetzt werden. Hinsichtlich der Farbgebung unterscheidet die Verordnung zwischen hellem (světlý) Bier, das überwiegend aus hellen Malzen hergestellt wird, sowie halbdunklem (polotmavý) und dunklem (tmavý) Bier, bei dem zusätzlich dunklere Malze, Karamellmalze oder Röstmalze Verwendung finden. Alkoholhaltige untergärige Biere werden ferner nach Stammwürze in Tafelbier (stolní pivo) bis 6~°P, Schankbier (výčepní pivo) mit 7–10~°P, Lagerbier (ležák) mit 11–12~°P und Starkbier (silné pivo) ab 13~°P eingeteilt. Dunkle Varianten müssen einen wirklichen Vergärungsgrad von mindestens 45~\% erreichen, alle übrigen mindestens 50~\%, und für sämtliche Biere dieser Kategorien gilt ein Mindestalkoholgehalt von mehr als 1,2~Vol.-\%. \parencite{Ministerstvo2018} 
+
+Der Anbau, das Inverkehrbringen, die Kennzeichnung sowie die Überprüfung von Hopfen werden in Tschechien durch das Gesetz Nr.~97/1996~Sb. geregelt. Hersteller/-innen haben eine weitreichende Verpflichtung zur sorgfältigen Führung betrieblicher Unterlagen. Darüber hinaus ist das Ministerstvo zemědělství befugt, die zulässigen Anbauareale festzulegen; aktuell besteht eine Begrenzung auf Žatecko, Úštěcko und Tršicko. \parencite{Ministerstvo1996}
+
+Die im Antrag zum Schutz der geografischen Angabe České pivo festgelegten Anforderungen sind auch in der nationalen Norm ČSN 56~6635 enthalten. Sie definiert Vorgaben für das Endprodukt, den Herstellungsprozess, die anzuwendenden analytischen Verfahren sowie Einschränkungen bei der Rohstoffauswahl. Die Herkunft der eingesetzten Rohstoffe und wesentliche Prozessgrößen sind fortlaufend zu erfassen und bei Kontrollen vorzulegen. Für Hopfen aus tschechischem Anbau ist das Gesetz Nr. 97/1996~Sb. anzuwenden. Obergärige Biere, wie sie in der Verordnung Nr. 248/2018~Sb. definiert sind, fallen nicht in den Geltungsbereich von ČSN 56~6635. Die komplementäre Norm ČSN 56~6636 beschreibt das Herstellungsverfahren, das bei der Auswahl neuer Gerstensorten angewendet wird, die für die Herstellung von Bier nach der Norm ČSN 56~6635 vorgeschrieben werden. Derzeit sind lediglich 19 Betriebe für die Verwendung der g.g.A. České pivo registriert, darunter befinden sich Bernard, Plzeňský Prazdroj und Samson \parencite{SZPI2025}. Fünf Jahre nach der Einführung erreichte České pivo bei Konsumentinnen und Konsumenten in Tschechien noch keine breite Bekanntheit, wobei die Erhebung von \textcite[S.~48]{Polanecky2013} einen Wert von unter 50~\% der Befragten aufwies. Neben České pivo bestehen noch weitere g.g.A. für tschechische Biere \parencite[S.~20--21]{Polanecky2013}, darunter auch Českobudějovické pivo, die Budějovický Budvar anstelle von České pivo führt.
+
+\section*{Analytische Kennzahlen und sensorische Beurteilung}
+
+In \autoref{tab:kennzahlen} werden die von der \textcite{EK2008} veröffentlichten Kennzahlen für České pivo im erweiterten Rahmen der Spezifikation nach \textcite{CSN566635} dargestellt. Nicht berücksichtigt ist die im Standard fehlende Kategorie des Leichtbiers, dessen Stammwürze höchstens 7,99~°P beträgt und dessen Alkoholgehalt im Bereich von 2,6--3,6~Vol.-\% liegt. \textcite{Hrabak2018} geben für tschechische Biere optimale Zielwerte an, die weitgehend den Charakteristika eines hellen Lagerbieres gemäß \autoref{tab:kennzahlen} entsprechen, jedoch mit einem Alkoholgehalt von 4,5--5,0~Vol.-\%, einem scheinbaren Restextrakt von 2,5--3,5~\% sowie einem CO₂-Gehalt von 4,5--5,5~g/l. Zum Vergleich: helles Lagerbier mit der g.g.A. Českobudějovické pivo erreicht einen Alkoholgehalt von 4,6--5,3~Vol.-\%, eine Stammwürze von 11,4--12,3~°P, eine Bittere von 20--24~IBU und eine Farbe von 9--13~EBC \parencite{EK2010}.
+
+\begin{table}[b]
+	\centering
+	\caption{Kennzahlen von České pivo (basierend auf \textcite{CSN566635})}
+	\label{tab:kennzahlen}   
+	\footnotesize
+	\begin{tabular}{lcccc}
+		\toprule
+		& \multicolumn{2}{c}{\textbf{Helles Bier}} 
+		& \multicolumn{2}{c}{\textbf{Dunkles Bier}} \\
+		\textbf{Parameter} &
+		\multicolumn{1}{c}{\textbf{Schankbier}} &
+		\multicolumn{1}{c}{\textbf{Lagerbier}} &
+		\multicolumn{1}{c}{\textbf{Schankbier}} &
+		\multicolumn{1}{c}{\textbf{Lagerbier}} \\
+		\midrule
+		Stammwürze (°P) &
+		8,00--10,99 & 11,00--12,99 & 8,00--10,99 & 11,00--12,99 \\
+		Alkoholgehalt (Vol.-\%) &
+		2,8--5,0 & 3,8--6,0 & 2,6--4,8 & 3,6--5,7 \\
+		Farbe (EBC) &
+		7--16 & 8--16 & 50--120 & 50--120 \\
+		Bittere (IBU) &
+		16--28 & 20--45 & 16--28 & 20--45 \\
+		Wirklicher Vergärungsgrad (\%) &
+		\geq 50 & \geq 50 & \geq 45 & \geq 45 \\
+		Vergärungsdifferenz (\%) &
+		1--11 & 1--9 & 2--11 & 2--9 \\
+		Physikalisch gelöstes CO₂ (g/l) &
+		3 & 3 & 3 & 3 \\
+		pH-Wert &
+		4,1--4,8 & 4,1--4,8 & 4,1--4,8 & 4,1--4,8 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Der sensorische Gesamteindruck von České pivo wird maßgeblich durch Malz‑ und Hopfenaromen geprägt \parencite{EK2008}; eine detaillierte Beschreibung nach ČSN 56~6636 findet sich in \autoref{tab:sensorik}. Helle Biere verfügen über ein schwaches bis mittleres Aroma von hellem Malz und Hopfen, weisen eine Farbe von mittlerem bis kräftigem Goldton auf und präsentieren sich glanzhell mit stabilem, weißem Schaum \parencite{EK2008}. Dunkle Biere hingegen zeichnen sich durch ein intensives Aroma dunkler und mittelfarbiger Malze aus und besitzen eine charakteristisch hohe Vollmundigkeit, die den Eindruck der Bittere maßgeblich beeinflusst. Als Nebenaromen und ‑gerüche gelten Karamell‑ und Malznoten als zulässig \parencite{EK2008}. Ähnliche sensorische Charakteristika werden von \textcite{Hrabak2018} und \textcite{Olsovska2014} beschrieben, wobei hervorzuheben ist, dass Fehlaromen in tschechischen untergärigen Bieren nicht zum angestrebten Profil zählen. Dies steht im Gegensatz zu Darstellungen wie jener von \textcite{Strong2023}, die das Auftreten von Diacetyl zumindest als optionale stiltypische Ausprägung einordnen. Im Gegensatz zu tschechischen Bieren weisen ausländische untergärige Biere geringeren Restextrakt, niedrigere Bittere, hellere Farbe, niedrigere Polyphenolgehalte und niedrigere pH‑Werte auf; sensorisch erscheinen sie schlanker, zeigen häufiger süßliche und leicht säuerliche Geschmacksnoten sowie sensorische Abweichungen, die in Tschechien als weniger akzeptabel gelten \parencite{Cejka2004}.
+
+\begin{table}[t]
+	\centering
+	\caption{Sensorik von České pivo (basierend auf \textcite{CSN566635})}
+	\label{tab:sensorik}	
+	\footnotesize
+	\begin{tabular}{ll}
+		\toprule
+		\textbf{Parameter} & \textbf{Beschreibung} \\
+		\midrule
+		Geschmack      & schwache Pasteurisierungs‑, Hefe‑ und Esternoten zulässig \\
+		Fehlaromen     & keine \\
+		Aroma          & zurückhaltende Intensität \\
+		Kohlensäure    & ausgeprägt (mittel bis hoch), feinperlig, gut gebunden \\
+		Körper         & mittel bis voll \\
+		Bittere        & langanhaltend, mittel bis hoch, leicht adstringierend \\
+		Schaum         & feinporig, kompakt, stabil \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\section*{Rohstoffe}
+
+Für die Gewährleistung einer lückenlosen Rückverfolgbarkeit ist in Brauereien ein Verzeichnis sämtlicher Rohstofflieferantinnen und Rohstofflieferanten zu führen. Darüber hinaus ist der Ursprung der eingesetzten Rohstoffe, insbesondere von Hopfen und Malz, anhand der Lieferscheine zu dokumentieren. Ebenso ist der Verbrauch der Rohstoffe im Braubuch festzuhalten. \autocite{EK2008}
+
+\subsection*{Hefe}
+
+Ein untergäriger Hefestamm (\emph{Saccharomyces pastorianus}) ist einzusetzen, dessen Vergärungsgrad den für České pivo typischen höheren Restextrakt hervorruft \autocite{EK2008}. Die in der Praxis bevorzugten Kulturen umfassen die Stämme 2, 95 und 96, die in der Sammlung des \textcite{VUPS2025} zudem unter der Bezeichnung RIBM 655 geführt werden \autocite{EK2008}. Stamm 2 wird bei Budějovický Budvar eingesetzt; Stamm 95 ist der am weitesten verbreitete \autocite{Skach2009}. Die Kennzahlen des \textcite{VUPS2025} zu den Stämmen 2 und 95 sind in \autoref{tab:hefevergleich} zusammengefasst. Die Kulturen können unmittelbar beim \textcite{VUPS2025a} bezogen werden; Stamm 95 wird auch als Presshefe angeboten und mit 1,5~g pro Liter Anstellwürze dosiert. Auch die Trockenhefen des Herstellers Fermentis weisen auf dem tschechischen Markt eine belegbare Präsenz auf. Die Brauerei U Tomana in Brno setzte 2025 unter anderem SafLager W‑34/70 in der Produktion ein und \textcite{Nesvadba2024} verwendeten denselben Stamm bei Brauversuchen.
+
+\begin{table}[t]
+	\centering
+	\captionsetup{width=0.75\textwidth}
+	\caption{Kennzahlen für tschechische Hefestämme (basierend auf \textcite{VUPS2025})}
+	\label{tab:hefevergleich}
+	\footnotesize
+	\begin{tabular}{lp{3.5cm}p{3.5cm}}
+		\toprule
+		\textbf{Parameter} 
+		& \textbf{RIBM 2}
+		& \textbf{RIBM 95} \\ \midrule
+		Vergärungsgrad (\%)
+		& 75 
+		& 82 \\
+		Gärtemperatur (°C) 
+		& 9--12 
+		& 10--14 \\
+		Sedimentation 
+		& mittel bis hoch 
+		& mittel bis hoch \\
+		Ursprung 
+		& Tschechien 
+		& Deutschland \\
+		Geschmacksprofil 
+		& höhere Ester- und Fuselalkoholbildung
+		& sauber und ausgewogen \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection*{Hopfen}
+
+Bei hellem Lagerbier müssen mindestens 30~\% des eingesetzten Hopfens oder der daraus gewonnenen Produkte aus tschechischem Anbau stammen, bei den übrigen in \autoref{tab:kennzahlen} angeführten Kategorien beträgt der erforderliche Anteil mindestens 15~\% \autocite{EK2008}. Nach \textcite{CSN566635} beziehen sich diese Vorgaben nicht auf das Gesamtgewicht des Hopfens, sondern auf die Menge der α‑Säure. Die Hopfenanbauer/-innen sind landesweit im Svaz pěstitelů chmele České republiky organisiert und Bohemia Hop übernimmt den Vertrieb sowie den Export.
+
+In Tschechien wird Hopfen in unterschiedlichen Formen eingesetzt: als Dolden in Form von Hopfenballen wie bei Budějovický Budvar \parencite{MaltMiller2022a}, als Typ 90 Pellets, als angereicherte Typ 45 Pellets oder als Extrakt \autocite{Hrabak2018}. Bei Verkostungen schneiden Biere, die mit Hopfenextrakt gebraut werden, schlechter ab \parencite{Nesvadba2012}. Für České pivo verwendete Sorten müssen vom VÚPS empfohlen sein \autocite{EK2008}, derzeit gilt diese Empfehlung für Saaz, Saaz Late, Saaz Special, Saaz Brilliant, Saaz Comfort, Saaz Shine, Sládek und Premiant \parencite{SZPI2025}. Die \autoref{tab:hopfenliste} zeigt die tschechischen Hopfensorten mit typischem Alphasäuregehalt. Die empfohlenen Sorten Saaz, Sládek und Premiant stellen mit Abstand den größten Anteil der Ernte. Insgesamt konzentrieren sich die tschechischen Züchtungsprogramme stärker auf die Entwicklung neuer Aromasorten \parencite{Nesvadba2024}, wobei die Sorte Saaz weiterhin als unverzichtbar für tschechisches Bier gilt \parencite{Nesvadba2012}. Neuere Züchtungen des Chmelařský institutu in Žatec wie Saaz Brilliant, Saaz Comfort und Saaz Shine, die inzwischen stärker nachgefragt werden, weisen ähnliche sensorische Eigenschaften wie die Sorte Saaz auf, sind jedoch widerstandsfähiger gegenüber Trockenperioden \parencite{Mikyska2021}.
+
+\begin{table}[t]
+	\centering
+	\captionsetup{width=0.65\textwidth}
+	\caption{Tschechische Hopfensorten (basierend auf \textcite{Nesvadba2022} und \textcite{Hrabcakova2025})}
+	\label{tab:hopfenliste}	
+	\footnotesize
+	\begin{tabular}{lccS}
+		\toprule
+		\textbf{Hopfensorte} & \textbf{α‑Säure (\%)} & \textbf{Zulassung} & \textbf{Ernte 2025 (t)} \\
+		\midrule
+		Agnus & 9--12 & 2001 & 114,83 \\
+		Blues & 3--6 & 2019 & 0,24 \\
+		Bohemie & 4,5--7,0 & 2010 & 1,95 \\
+		Boomerang & 9--12 & 2017 & 0,23 \\
+		Ceres & 4,5--7,0 & 2023 & 0,54 \\
+		Eris & 6,0--8,5 & 2023 & 0,36 \\
+		Gaia & 11--15 & 2017 & 0,40 \\
+		Harmonie & 5--8 & 2004 & 14,03 \\
+		Juno & 4,5--6,0 & 2022 & 0,82 \\
+		Jupiter & 3--5 & 2022 & 0,27 \\
+		Kazbek & 5--8 & 2008 & 37,24 \\
+		Mimosa & 1--2 & 2019 & 0,21 \\
+		Pluto & 6--8 & 2022 & 0,23 \\
+		Premiant & 6--11 & 1996 & 366,49 \\
+		Rubin & 8--12 & 2007 & 1,36 \\
+		Saaz & 2--5 & 1942 & 5206,53 \\
+		Saaz Brilliant & 3,0--4,5 & 2019 & 1,90 \\
+		Saaz Comfort & 4--7 & 2019 & 3,27 \\
+		Saaz Late & 2--5 & 2010 & 61,43 \\
+		Saaz Shine & 2--5 & 2019 & 16,30 \\
+		Saaz Special & 4,5--8,0 & 2012 & 75,78 \\
+		Saturn & 5,5--9,0 & 2022 & 1,24 \\
+		Sládek & 4,5--9,0 & 1994 & 954,96 \\
+		Vital & 11--13 & 2008 & 7,83 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection*{Malz}
+
+Helles Bier wird überwiegend aus Pilsner Malz hergestellt, das aus zweizeiliger Frühjahrsgerste erzeugt wird und im internationalen Vergleich eine geringere proteolytische und zytolytische Modifikation aufweist \parencite{CSN566635}. Dunkles Bier kann zusätzlich Münchner Malz, Karamellmalz oder Röstmalz enthalten \parencite{CSN566635}. \textcite{Olsovska2014} und \textcite{Hrabak2018} nennen gemeinsam die in \autoref{tab:malzparameter} angeführten Kennzahlen für tschechisches Pilsner Malz, wobei eine Verzuckerungszeit von 10--15 Minuten angenommen wird. Nach der Einordnung von \textcite[S.~196]{Kunze2016} ist ein Eiweißlösungsgrad als Kolbachzahl von 35--41 als gut gelöst einzustufen, während Werte unter 35 als mäßig gelöst und Werte über 41 als sehr gut gelöst gelten.
+
+\begin{table}[t]
+	\centering
+	\captionsetup{width=0.8\textwidth}
+	\caption{Kennzahlen für tschechisches Pilsner Malz (basierend auf \textcite{Olsovska2014} und \textcite{Hrabak2018})}
+	\label{tab:malzparameter}	
+	\footnotesize
+	\begin{tabular}{lc}
+		\toprule
+		\textbf{Parameter} & \textbf{Wertebereich} \\
+		\midrule
+		Extrakt Feinschrot (\%) & 80--82 \\
+		Extraktdifferenz (\%) & 0,8--2 \\		
+		Mürbigkeit (\%) & \ge 75 \\
+		Eiweißgehalt (\%) & 9,5–11 \\
+		Eiweißlösungsgrad (\%) & 36--42 \\
+		Würzefarbe (EBC) & 3,5--4 \\	
+		Diastatische Kraft (WK) & \geq 220 \\
+		β-Glucan (mg/l) & \leq 250 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+In der tschechischen Braumalzproduktion zeigt sich eine ausgeprägte Marktverdichtung. Nach eigenen Angaben verantwortet das Unternehmen Sladovny Soufflet ČR, das mit seinen fünf Betriebsstätten teilweise weiterhin das traditionelle Tennenmälzungsverfahren einsetzt, etwa 65~\% der nationalen Malzerzeugung \parencite{Sladovny}. Ergänzend dazu bestehen kleinere unabhängige Mälzereien; einige Brauereien -- wie etwa Bernhard -- betreiben zusätzlich eigene Anlagen. Ein Teil dieser Betriebe ist im \textcite{CSPAS2026} organisiert. Das im Land hergestellte Malz findet weltweit Absatz. Ein markantes Beispiel hierfür ist die Mälzerei der Brauerei Ferdinand, die das böhmische Tennenmalz für Weyermann herstellt und im Gegenzug Malz von Weyermann in Tschechien vertreibt \parencite{Ferdinand}.
+
+\subsection*{Wasser}
+
+Brauwasser ist aus lokalen Quellen zu entnehmen und sollte hinsichtlich seiner Wasserhärte weich bis mittelhart beschaffen sein \autocite{EK2008}. Das entspricht einer Gesamthärte von 0--7~°dH oder 0,0--1,3 mmol/l und 7--14~°dH oder 1,3--2,5 mmol/l \parencite[S.~84]{Basarova2017}. Je nach geografischer Lage in Tschechien ergeben sich daher unterschiedliche Anforderungen an die Wasseraufbereitung. Das Wasser in Plzeň ist weich und weist eine Gesamthärte von 1,5--3~°dH auf, wobei mehr als die Hälfte davon auf die Carbonathärte entfällt \autocite{Hlavacek1967}. Budějovický Budvar entnimmt sein Brauwasser aus einem artesischen Brunnen und muss dieses lediglich mittels Sandfiltration reinigen \parencite{MaltMiller2022a}. Das Wasser in Brno ist im Gegensatz dazu hart, was eine Entsalzung durch eine Umkehrosmoseanlage notwendig macht.
+
+\section*{Brauprozess}
+
+Petr Kosin, Produktionsleiter bei Budějovický Budvar, fasst die tragenden Prinzipien der Herstellung tschechischen untergärigen Bieres folgendermaßen zusammen: eine Dekoktionsmaischung unter Einsatz weniger stark gelöster Malze, ein Würzekochen bei atmosphärischem Druck mit ausgeprägter Verdampfung sowie eine kühle Hauptgärung mit anschließender, außergewöhnlich langer Reifungszeit \parencite{MaiselFriends2024}. \textcite{Basarova2010} vermutet, dass die nur teilweise modernisierte Anlagentechnik und die strikte Vereinheitlichung bei der Bierproduktion während der kommunistischen Ära bis 1989 maßgeblich dazu beitrugen, solche traditionelleren Methoden über einen langen Zeitraum zu erhalten.
+
+\subsection*{Maischen}
+
+Der Maischprozess erfolgt mittels Dekoktionsverfahren im Ein- bis Dreimaischverfahren; das Infusionsverfahren kommt nicht zur Anwendung \parencite{EK2008}. Tschechische Braumeister/-innen sehen laut \textcite{Enge2005} das Infusionsverfahren als nicht traditionelle Methode an und sind der Meinung, dass damit aromatisch schlechtere Biere resultieren. Bei einem sensorischen Vergleich lag die Präferenz in dieser Reihenfolge: Dreimaischverfahren, Zweimaischverfahren, Infusionsverfahren und Einmaischverfahren \parencite{Enge2005}. Das Zweimaischverfahren ist das in tschechischen Brauereien am weitesten verbreitete Maischeverfahren \parencite[S.~147]{Basarova2017} und kommt unter anderem bei Budějovický Budvar zum Einsatz \parencite{MaltMiller2022a}. Das Dreimaischverfahren wird heute primär noch bei der Herstellung von dunklen Bieren eingesetzt und bei sehr traditionell arbeitenden Betrieben wie Plzeňský Prazdroj \parencite[S.~147]{Basarova2017}, während das Einmaischverfahren eher in Mikrobrauereien Anwendung findet \parencite{Hrabak2018}. Ein typisches Schüttungsverhältnis liegt bei hellen Bieren bei 5--6~l/kg und bei dunklen Bieren bei 4--5~l/kg \parencite[S.~128]{Basarova2017}.
+
+\textcite[S.~148]{Basarova2017} beschreiben eine Variante des Zweimaischverfahrens folgendermaßen: Das Einmaischen erfolgt bei 35--37~°C; nach 10--20 Minuten wird die Temperatur mittels Infusion auf 50~°C zur Eiweißrast angehoben. Anschließend zieht man ein Drittel des Volumens der Hauptmaische als Dickmaische im Verhältnis von 1:2,2--2,5 ab, erhitzt sie mit 1~°C/min auf 62--65~°C und hält sie dort 10--20 Minuten in der Maltoserast. Danach erfolgt eine Temperaturerhöhung mit 0,7~°C/min bis zur Verzuckerungsrast bei 72--74~°C, die 5--10 Minuten dauert. Im nächsten Schritt erhitzt man die Dickmaische mit 1--1,5~°C/min bis zur Kochtemperatur von 100~°C, kocht sie 15--20 Minuten und führt sie anschließend zurück, um die Temperatur zur Maltoserast bei 62--65~°C einzustellen. Entweder unmittelbar danach oder nach einer Rast von 5--15 Minuten zieht man Dünnmaische mit einem Drittel des Volumens im Verhältnis von 1:4 ab, bringt sie auf 72--74~°C und hält sie bis zur Jodnormalität in der Verzuckerungsrast. Danach kocht man die Dünnmaische für 15 Minuten und führt sie zurück, sodass eine Abmaischtemperatur von 75--78~°C erreicht wird. Vor dem Läutern mit 78~°C heißem Wasser folgt noch eine Läuterrast von 20--30 Minuten \parencite[S.~165]{Basarova2017}. Der gesamte Ablauf bei maximaler Dauer der Rasten ist in \autoref{fig:dekoktion} dargestellt.
+
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=10cm]{dekoktion.pdf}
+	\caption{Zweimaischverfahren  (Ascher, 2026)}
+	\label{fig:dekoktion}
+\end{figure}
+
+Im zuvor beschriebenen Zweimaischverfahren wird eine lange Eiweißrast durchgeführt, was bei sehr gut gelöstem Malz zu unerwünschten Auswirkungen führen kann. Ein hoher Eiweißlösungsgrad begünstigt den Abbau hochmolekularer Proteine, wodurch sowohl geschmackliche Eigenschaften als auch die Schaumhaltbarkeit des späteren Bieres beeinträchtigt werden \parencite[S.~262]{Kunze2016}. Als prozesstechnische Anpassung empfehlen \textcite[S.~148]{Basarova2017} ebenfalls bei 35--37~°C einzumaischen, jedoch eine Dickmaische mit 60--65~\% des Maischevolumens abzuziehen, um die Eiweißrast zu umgehen und unmittelbar die Maltoserast bei 62--65~°C einzustellen. Für die zweite Kochmaische wird ebenfalls Dickmaische abgezogen. Die erforderlichen Volumina lassen sich nach \textcite[S.~267]{Kunze2016} mit \autoref{eq:kochmaische} bestimmen.
+
+\begin{equation}
+	\label{eq:kochmaische}
+	\text{Kochmaische}\,[\text{l}] =
+	\frac{
+		\text{Temperatursteigerung}\,[\text{°C}] \cdot
+		\text{Gesamtmaische}\,[\text{l}]
+	}{
+		95\,[\text{°C}] -
+		\text{Hauptmaischetemperatur}\,[\text{°C}]
+	}
+\end{equation}
+
+Das von Budějovický Budvar verwendete Zweimaischverfahren entspricht im Wesentlichen den Ausführungen von \textcite[S.~148]{Basarova2017}. Es wird bei 37~°C eingemaischt, die Temperatur auf 50~°C zur Eiweißrast erhöht, die Kochmaische mit 1~°C/min auf 75~°C aufgeheizt und nach dem Kochen zurückgeführt, um zuerst eine Maltoserast bei 65~°C einzustellen und nach der zweiten Dekoktion bei 75~°C abzumaischen \parencite{MaltMiller2022b}. Braumeister Adam Brož verweist darauf, dass man sich hierbei an historische Vorgaben hält \parencite{MaltMiller2022a}. Ein Sauerstoffeintrag während des Maischens wird als weniger kritisch betrachtet als zum Beispiel in Deutschland und auch gezielt dazu eingesetzt, durch Oxidation Schwankungen bei der Malzfarbe auszugleichen \parencite{MaiselFriends2024}.
+
+\subsection*{Würzekochen}
+
+Der Kochvorgang erstreckt sich über 60--120 Minuten und umfasst bis zu drei Hopfengaben, wobei ein Verdampfen von mindestens 6~\% des Würzevolumens erforderlich ist \autocite{EK2008}. Eine typische Kochdauer von 75--90 Minuten bei 100~°C unter atmosphärischem Druck wird von \textcite{Hrabak2018} angegeben, während \textcite{Cepicka1993} für den Einsatz von Dolden 90--120 Minuten ansetzen. In der Praxis treten Abweichungen hinsichtlich der Anzahl der Hopfengaben auf, wie etwa bei \textcite{Klimesova2023}, wo vier Gaben vorgesehen sind. Auch eine Vorderwürzehopfung ist möglich und wird beispielsweise bei Budějovický Budvar angewendet \parencite{MaltMiller2022b}. Richtwerte für die Hopfendosierung liegen bei 2,1--2,8~g/l für helle Schankbiere, 3,2--4,5~g/l für helle Lagerbiere sowie 1,6--2,8~g/l für dunkle Biere \parencite[S.~21]{Linek2013}. Beim Einsatz von Bitterhopfen empfehlen \textcite{Hrabak2018} zumindest 50~\% Aromahopfen zu verwenden. Zudem raten \textcite{Nesvadba2012} dazu, die letzte Gabe der Sorte Saaz spätestens 10 Minuten vor Kochende zuzugeben. In \autoref{tab:hopfengaben} sind mehrere Schemata für Hopfengaben enthalten. Je nach Schema können sich die Prozentangaben auf die Hopfenmenge oder die dosierte Menge an α‑Säure beziehen. Geringere Gaben zu Kochbeginn, wie sie \textcite{Salac1955} beschreiben, sollen ein Ausfällen der Bitterstoffe gemeinsam mit dem Heißtrub reduzieren. Für die einzelnen Gaben nennen \textcite{Hrabak2018} zusätzlich die jeweils einzusetzenden Hopfenprodukte: zu Kochbeginn 50~\% als Bitterhopfen oder Extrakt, nach der halben Kochzeit 30~\% als Bitter- oder Aromahopfen und zum Kochende 20~\% als Aromahopfen. Die Probe zur Stammwürzebestimmung ist 15 Minuten nach Abschluss des Kochvorgangs zu entnehmen \autocite{EK2008}.
+
+\begin{table}[t]
+	\caption{Hopfengabenschemata}
+	\label{tab:hopfengaben}	
+	\centering
+	\tiny
+\begin{tabular}{lclll}
+	\toprule
+	\textbf{Schema} & \textbf{Dauer (min)} & \textbf{1. Gabe} & \textbf{2. Gabe} & \textbf{3. Gabe} \\
+	\midrule
+	Budějovický Budvar nach \textcite{MaltMiller2022b} & 90 & Vorderwürzehopfung & KB & KE - 30~min \\
+	\textcite{Cepicka1993} einfach & 69--90 & 100~\%; KB / KB + 10--15~min & -- & -- \\
+	\textcite{Cepicka1993} zweifach & 69--90 & 70--80~\%; KB / KB + 10~min & 20--30~\%; KE - 10--30~min & -- \\
+	\textcite{Cepicka1993} dreifach & 69--90 & 50~\%; KB / KB + 10~min & 35~\%; KE - 50--60~min & 15~\%; KE - 10--30~min \\
+	\textcite{Hrabak2018} & 75--90 & 50~\%; KB & 30~\%; Kochmitte & 20~\%; KE \\		
+	\textcite[S.~21]{Linek2013} & -- & 25~\%; vor KB bei 90~°C & 50~\%; KB & 25~\%; KE - 15--30~min \\
+	\textcite{Mikyska2021} & 90 & 30~\%; KB & 50~\%; KB + 30~min & 20~\%; KE - 15~min \\	
+	\textcite{Nesvadba2012} & 90 & 40~\%; KB & 40~\%; KB + 20~min & 20~\%; KE - 20~min \\
+	\textcite{Nesvadba2024} & 75 & 33,3~\%; KB & 33,3~\%; KB + 30~min & 33,3~\%; KE - 10~min \\	
+	\textcite{Salac1955} & 120 & 25~\%; KB & 50~\%; KB + 40~min & 25~\%; KE - 40~min\\
+	\textcite{Salek2022} & 80 & 40~\%; KB + 5~min & 40~\%; KB + 20~min & 20~\%; KE - 20~min \\
+	\bottomrule
+\end{tabular}\\
+\vspace{0.1cm} \tiny KB = Kochbeginn, KE = Kochende
+\end{table}
+
+\subsection*{Gärung}
+
+Nach Abschluss des Würzekochens ist die Würze auf eine Gärtemperatur von 6--10~°C abzukühlen und zu belüften \autocite{EK2008}. Die Hauptgärung erfolgt mit einer untergärigen Hefe bei einer Höchsttemperatur von 14~°C mit anschließender Nachgärung und Reifung bei knapp über 0~°C; der gesamte Temperaturverlauf wird dabei im Gärbuch aufgezeichnet \autocite{EK2008}. Danach kann das Bier entweder filtriert oder unfiltriert (nefiltrovaná) abgefüllt werden \autocite{EK2008}. Traditionell wurden für den Gärprozess offene Gärbottiche oder geschlossene Gärbehälter zusammen mit horizontalen Lagertanks eingesetzt, heute werden eher zylindrokonische Gär- und Lagertanks verwendet, aber auch weiterhin in Verbindung mit horizontalen Lagertanks \parencite{Hrabak2018}. \textcite[S.~351]{Basarova2017} nennen eine Anstelltemperatur von 4,5--6°C (selten bis 8~°C) bei einer Zugabe von 0,5~l dickbreiiger Hefe pro Hektoliter Würze -- 15--25 Millionen Zellen pro Milliliter -- bei einem Sauerstoffgehalt der Würze von 5--7~mg/l und einer maximalen Gärtemperatur von 9--12~°C bei einer Gärdauer von 7--12 Tagen. Das Bier wird anschließend bei einer Transfertemperatur von 5~°C grün geschlaucht bei einem Vergärungsgrad von 62--67~\% bei hellen und 53--57~\% bei dunklen Bieren \parencite[S.~351]{Basarova2017}. Nach dem Transfer wird die Temperatur über einen Zeitraum von zwei Wochen auf um die 0~°C weiter abgesenkt \parencite[S.~373]{Basarova2017}. Die Nachgärung und Reifung dauert 21 Tage bei 10~°P und bis zu 70 Tage bei 12~°P \parencite[S.~373]{Basarova2017}. \textcite{Hrabak2018} legen eine Anstelltemperatur von 7,5~°C fest bei einer Hefemenge von 0,7 l/hl und einem Sauerstoffgehalt von 7~mg/l bei einer maximalen Gärtemperatur von 10,5--12~°C. Für Českobudějovické pivo erfolgt die Hauptgärung bei einer Temperatur von 6--11~°C in zylindrokonischen Gärtanks und die Nachgärung bei maximal 3~°C in horizontalen Lagertanks mit anschließender Filtration \autocite{EK2010}. Bei Budějovický Budvar wird bei 7~°C mit 0,5~l/hl Hefe angestellt und die Gärtemperatur erreicht maximal 10~°C \parencite{MaltMiller2022b}. Die Hauptgärung verläuft über 12 Tage (ein Tag pro °P) bei 10~°C, danach folgen Nachgärung und Reifung bei 2~°C über 90 Tage, ohne vorherige Diacetylrast \parencite{MaltMiller2022b}.
+
+\section*{Beispiel zur Herstellung eines hellen Lagerbiers}
+
+\textcite{Salek2022} zeigen für Biere mit einer Stammwürze von 10--12~°P, welche chemischen und sensorischen Veränderungen sich während einer mehrmonatigen Kühllagerung einstellen. Dabei wurden der Brauprozess dieser Biere und die analytischen Kennzahlen dokumentiert. Für die Variante mit 11~°P erfolgt das Maischen über 267 Minuten im Zweimaischverfahren mit einer Schüttung aus 100~\% Pilsner Malz, einem Schüttungsverhältnis von 5,1~l/kg und einem pH‑Wert von 5,2. Das Einmaischen beginnt bei 40~°C und geht unmittelbar in eine Eiweißrast bei 50~°C über, die 15 Minuten zu halten ist. Ein Drittel der Maische wird abgezogen, auf 65~°C erhitzt und dort 55 Minuten gehalten, bevor die Teilmaische mit einer Temperatursteigerung von 1~°C/min bis zum Kochpunkt von 97~°C aufgeheizt wird. Nach dem Rückführen dieser Teilmaische folgt eine Rast bei 65~°C über 45 Minuten. Erneut wird ein Drittel des Maischevolumens abgezogen, auf 70~°C erhitzt und dort 65 Minuten gerastet, gekocht und rückgeführt. Danach erfolgt eine Rast bei 80~°C über 60 Minuten, bevor bei 78~°C abgemaischt wird. Das Würzekochen mit der Sorte Saaz bei einer α‑Säure Dosis von 5,5~g/l erstreckt sich über 80 Minuten. Die erste Hopfengabe mit 40~\% der α‑Säure Menge erfolgt 5 Minuten nach Kochbeginn, die zweite Gabe mit 30~\% 20 Minuten nach Kochbeginn und die dritte Gabe mit 30~\% 15 Minuten vor Kochende. Die Hauptgärung verläuft über 7 Tage bei 7~°C, gefolgt von einer Nachgärung über 55 Tage bei 2~°C. Die analytischen Kennzahlen sind in \autoref{tab:bier} enthalten.
+
+Ein Beispiel für eine alternative Zusammensetzung einer Schüttung, bestehend aus 89,6~\% Pilsner Malz, 8,7~\% Münchner Malz und 1,7~\% Karamellmalz, ergänzt durch eine Vorderwürzehopfung, findet sich bei \textcite{Klimesova2023}. Eine konkrete Farbangabe für das verwendete Karamellmalz liegt nicht vor. Typisches Karamellmalz weist jedoch laut \textcite[S.~6]{Basarova2017} eine Farbe von 50–70 EBC auf. Beispiele für Kleinsude sind in der Rezeptsammlung der Čech domácích pivovarníků dokumentiert \parencite{Michel2016}.
+
+\begin{table}[t]
+	\caption{Helles Lagerbier nach \textcite{Salek2022}}
+	\label{tab:bier}	
+	\centering
+	\footnotesize
+	\begin{tabular}{lc}
+		\toprule
+		\textbf{Parameter} & \textbf{Wert} \\
+		\midrule
+		Stammwürze (°P) & 10,89 \\
+		Alkoholgehalt (Vol.-\%) & 4,38 \\
+		Farbe (EBC) & 10,39 \\
+		Bittere (IBU) & 24 \\
+		Scheinbarer Restextrakt (g/100~g) & 2,51 \\		
+		Wirklicher Restextrakt (g/100~g) & 4,10 \\		
+		Scheinbarer Vergärungsgrad (\%) & 77,19 \\		
+		Wirklicher Vergärungsgrad (\%) & 61,57 \\
+		Physikalisch gelöstes CO₂ (g/l) & 5,5 \\
+		pH-Wert & 4,52 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\section*{Schanktechnik und Zapfstile}
+
+Der Ausschank von Bier wird in Tschechien als ebenso bedeutsam wie der eigentliche Brauprozess erachtet und hat in den vergangenen 18 Jahren auch innerhalb der Brauereien zunehmend an Bedeutung gewonnen \parencite{MaltMiller2022}. Vom \textcite{CSPAS2017} ist deshalb ein branchenweiter Kodex formuliert worden, und auch die Norm ČSN 56~6635 enthält entsprechende Vorgaben. So sollte Bier, das zum direkten Konsum angeboten wird, eine Temperatur von 15~°C nicht überschreiten \parencite{CSN566635}, wobei die optimale Trinktemperatur bei 6--8~°C liegt \parencite{CSPAS2017}. Fässer sind bei einer konstanten Temperatur von 7--10~°C zu lagern \parencite{CSN566635}. Der \textcite{CSPAS2017} nennt hierfür einen vergleichbaren Bereich von 5--10~°C für Fässer und Tanks sowie 5--15~°C für Flaschen, wobei alle Gebinde vor direkter Sonneneinstrahlung und Frost geschützt werden müssen \parencite{CSN566635}. Darüber hinaus soll ein Fass nach der Lieferung vor dem Anzapfen ein bis zwei Tage ruhen \parencite{CSN566635}. Als Treibgas empfiehlt sich eine Mischung aus Stickstoff und Kohlendioxid, um eine Überkarbonisierung zu verhindern \parencite{CSPAS2017}. \textcite{Prazdroj2023} gibt hierfür ein Verhältnis von 50:50 oder 80:20 an, entsprechend den Produkten Linde BIOGON C20 E941/E290 und BIOGON C50 E941/E290. Dabei wird ein Ausgangsdruck von 2~bar eingestellt, der um 0,1~bar pro 1~m Höhenunterschied beziehungsweise 10~m Leitungslänge erhöht wird; ein Maximaldruck von 2,9~bar ist nicht zu überschreiten \parencite{Prazdroj2023}. Die Durchflussrate wird so gewählt, dass der Durchmesser des aus dem Zapfhahn austretenden Bierstrahls etwa ein Drittel kleiner ist als der Auslass des Zapfhahns \parencite{Prazdroj2023}. Eine Reinigung der Schankanlagen erfolgt bei unpasteurisierten Bieren einmal wöchentlich, bei pasteurisierten alle zwei Wochen \parencite{CSPAS2017}. Gläser bieten mindestens 3~cm Raum für Schaum, sind leicht zu reinigen und tragen den Namen der Biermarke oder des Lokals \parencite{CSPAS2017}. Für Schankanlagen sowie Gläser kommen ausschließlich Reinigungsmittel zum Einsatz, die vom VÚPS zertifiziert sind \parencite{CSPAS2017}. Das \textcite{VUPS2025b} legt in seinem Prüfverfahren besonderen Wert darauf, dass Reinigungsmittel keine negativen Auswirkungen auf die Schaumqualität aufweisen.
+
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=5cm]{img_hahn.jpg}
+	\caption{Tschechischer Drehhahn  (Ascher, 2026)}
+	\label{fig:hahn}
+\end{figure}
+
+In Tschechien haben sich besondere Zapfstile etabliert, bei denen das Bier meist in einem Zug und unter Eintauchen des Auslaufs ins Glas gezapft wird, sodass ein cremiger, kompakter Schaum ohne sichtbare Bläschen entsteht. Je nach Stil und Zapfhahn erfolgt das Einschenken in ein bis drei Zapfvorgängen \parencite{CSPAS2017}, wobei das Eintauchen der Verminderung des Luftkontakts dient \parencite{Prazdroj2018}. Verwendet werden hierfür auch spezielle Zapfhähne (\autoref{fig:hahn}), bekannt als Dreh- oder Seitenzughähne, deren Weiterentwicklung das Unternehmen Lukr um 1993 einleitete \parencite{MaltMiller2022}. Der bei \textcite{Prazdroj2018} vorrangige Stil ist Hladinka, bei dem ein etwa drei Finger breiter Schaum erzeugt wird; die Bezeichnung wiederum geht auf die charakteristischen, beim Trinken entstehenden Schaumringe im Glas zurück \parencite{PCG2024}. Šnyt umfasst zwei Teile Bier, drei Teile Schaum und einen Teil Leerraum \parencite{Prazdroj2018} und gilt als Alternative zu einem kleinen Bier, das man wählt, wenn kein eigentlicher Durst mehr besteht \parencite{Bernard2026}. Mlíko besteht nahezu vollständig aus Schaum, der als weniger bitter wahrgenommen wird und rasch getrunken werden muss, da seine Konsistenz nur kurz stabil bleibt \parencite{Bernard2026}. Nadvakrát ähnelt Hladinka, wird jedoch in zwei Zügen eingeschenkt, wobei der Schaum über den Glasrand hinausragt \parencite{PCG2024}. Čochtan, auch Engländer genannt, ist schließlich ein Bier ohne Schaumkrone \parencite{Bernard2026}. Hinweise zur praktischen Durchführung dieser Zapfstile geben \textcite{Bernard2026}, \textcite{PCG2024} und \textcite{Prazdroj2023}.
+
+\section*{Zusammenfassung}
+
+Die geschützte geografische Angabe České pivo kann als freiwillige moderne tschechische Version des deutschen Reinheitsgebots für helle und dunkle untergärige Biere verstanden werden, die ein traditionelles Herstellungsverfahren, den Einsatz authentischer Rohstoffe und ein typisches Geschmacksprofil gewährleisten soll. Die Sicherung dieser Merkmale erfolgt durch die Festlegung technologischer Parameter und Verfahrensschritte sowie durch eine gezielte Einschränkung der Rohstoffauswahl. Vorgeschrieben ist insbesondere die Anwendung des Dekoktionsverfahrens, das in der Praxis überwiegend als Zweimaischverfahren durchgeführt wird und den Einsatz weniger stark modifizierten Malzes erfordert. Ergänzend bestehen definierte Vorgaben für das Würzekochen, bei dem insbesondere Kochdauer, Verdampfung und die Anzahl der Hopfengaben als verbindliche Parameter vorgegeben sind. Zulässig sind maximal drei Gaben, wobei anteilig eine dieser Hopfensorten einzusetzen ist: Premiant, Saaz oder bestimmte davon abgeleitete Sorten sowie Sládek. Die letzte Hopfengabe sollte nach Empfehlung spätestens 10 Minuten vor Kochende erfolgen. Ebenso ist der Temperaturbereich für Gärung und Reifung festgelegt, während die Dauer nicht definiert ist, wobei eine längere Reifezeit keineswegs unüblich ist.
+
+\printbibliography[title=Quellen]
+	
+\end{document}

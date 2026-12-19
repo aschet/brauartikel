@@ -10,3 +10,4 @@ Alle folgenden Artikel sind auch auf der Webseite des [BrauCampus Graz](https://
 * [Es wird bunt: Bierfarbe aus der Schüttung berechnen](https://github.com/aschet/brauartikel/releases/download/EBC_v1.0.1/Bierfarbe_aus_der_Schuettung_berechnen.pdf)
 * [EBC Bierfarbsimulation im sRGB-Farbraum](https://github.com/aschet/brauartikel/releases/download/EBCSRGB_v1.0.0/EBC_Bierfarbsimulation.pdf)
 * [Bittere im Verhältnis zur Stammwürze: BU:GU, RBR und die Faustregel BE = 2 · °P](https://github.com/aschet/brauartikel/releases/download/BITTERNESSRATIO_v1.0.0/Bittere_im_Verhaeltnis_zur_Stammwuerze.pdf)
+* [České pivo: Normative Anforderungen und technologische Praxis](https://github.com/aschet/brauartikel/releases/download/CESKEPIVO_v1.0.0/Ceske_pivo_Normative_Anforderungen_und_technologische_Praxis.pdf)
