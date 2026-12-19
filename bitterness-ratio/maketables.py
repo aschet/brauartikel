@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 """Erzeugt die Tabellen des Artikels als LaTeX-Dateien."""
 
-import bugu as B
+import bitterness_ratio as B
 
 
 def c(v, d=2):

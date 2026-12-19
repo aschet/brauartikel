@@ -47,7 +47,7 @@ pdfauthor={Thomas Ascher},
 pdfkeywords={Bier,Bittere,Kennzahl,BU:GU,RBR,Bittereindruck,Stammwürze,Vergärungsgrad,Hopfen},
 pdfusetitle]{hyperref}
 
-\addbibresource{bugu.bib}
+\addbibresource{bitterness-ratio.bib}
 
 \setlist{itemsep=0.2em,topsep=0.3em}
 \AtBeginEnvironment{tabularx}{\hbadness=10000 }
@@ -484,7 +484,7 @@ dargestellt sind ihre Zielwerte für \SI{85}{\percent}, bei dem die Korrektur en
 ausgewogen reicht bei \citeauthor{Mosher1994} von 0,44 bis 0,53 und bei \citeauthor{Strong2011} von
 0,45 bis 0,6. Bei \citeauthor{MMuM} reicht sie von 0,38 bis 0,63 und umfasst damit beide Bereiche.
 
-\begin{figure}[ht]
+\begin{figure}[!t]
 \centering
 \begin{lrbox}{\floatbox}
 \includegraphics[width=\textwidth]{fig_baender}
@@ -495,7 +495,7 @@ ausgewogen reicht bei \citeauthor{Mosher1994} von 0,44 bis 0,53 und bei \citeaut
 \label{fig:baender}
 \end{figure}
 
-\begin{table}[ht]
+\begin{table}[!b]
 \centering
 \begin{lrbox}{\floatbox}
 \begin{tabular}{ll@{\hspace{1.5em}}r@{\hspace{1.5em}}r}
@@ -533,12 +533,9 @@ bei \VGs\ = \SI{85}{\percent} & mild & $0{,}38$ & $1{,}50$ \\
 \usebox{\floatbox}
 \end{table}
 
-\autoref{tab:stile} nennt nach \textcite{EBS2026} für je zwei Stile aus jeder Klasse von
-\textcite[S.~35]{Mosher1994} das \BUGU, die RBR (\autoref{eq:rbr}) und das \BEP, berechnet aus der Mitte der Spannen von
-Stammwürze und Bittereinheiten, sowie den scheinbaren Endvergärungsgrad $\VGs$ aus dem Mittel des
-scheinbaren Restextrakts.
+\clearpage
 
-\begin{table}[ht]
+\begin{table}[!t]
 \centering
 \begin{lrbox}{\floatbox}
 \small
@@ -550,15 +547,7 @@ scheinbaren Restextrakts.
 \usebox{\floatbox}
 \end{table}
 
-\autoref{fig:stile} stellt die Stile im Raster der Klassen von \textcite[S.~35]{Mosher1994} dar. Der Balken
-zeigt die Spanne der Bittereinheiten des Stils bei mittlerer Stammwürze. Die RBR ist mit dem
-scheinbaren Endvergärungsgrad der Mittelwerte berechnet.
-Die Mitten der Stile verteilen sich auf alle fünf Klassen und folgen dem zu erwartenden
-Bittereindruck: Hefeweizen hell und Baltic Porter liegen in der Klasse extrem malzig, Pilsner und
-Ležák in der Klasse extrem hopfig. Die Spannen überdecken jeweils mehrere Klassen. Die RBR weicht höchstens um etwa $0{,}04$ ab und verschiebt nur Helles knapp in die Klasse
-ausgewogen und Ležák in die Klasse leicht hopfig.
-
-\begin{figure}[ht]
+\begin{figure}[!t]
 \centering
 \begin{lrbox}{\floatbox}
 \includegraphics[width=\textwidth]{fig_stile}
@@ -569,6 +558,19 @@ ausgewogen und Ležák in die Klasse leicht hopfig.
 \textcite[S.~35]{Mosher1994}.}
 \label{fig:stile}
 \end{figure}
+
+\autoref{tab:stile} nennt nach \textcite{EBS2026} für je zwei Stile aus jeder Klasse von
+\textcite[S.~35]{Mosher1994} das \BUGU, die RBR (\autoref{eq:rbr}) und das \BEP, berechnet aus der Mitte der Spannen von
+Stammwürze und Bittereinheiten, sowie den scheinbaren Endvergärungsgrad $\VGs$ aus dem Mittel des
+scheinbaren Restextrakts.
+
+\autoref{fig:stile} stellt die Stile im Raster der Klassen von \textcite[S.~35]{Mosher1994} dar. Der Balken
+zeigt die Spanne der Bittereinheiten des Stils bei mittlerer Stammwürze. Die RBR ist mit dem
+scheinbaren Endvergärungsgrad der Mittelwerte berechnet.
+Die Mitten der Stile verteilen sich auf alle fünf Klassen und folgen dem zu erwartenden
+Bittereindruck: Hefeweizen hell und Baltic Porter liegen in der Klasse extrem malzig, Pilsner und
+Ležák in der Klasse extrem hopfig. Die Spannen überdecken jeweils mehrere Klassen. Die RBR weicht höchstens um etwa $0{,}04$ ab und verschiebt nur Helles knapp in die Klasse
+ausgewogen und Ležák in die Klasse leicht hopfig.
 
 \section{Rechenbeispiel}
 \label{sec:praxis}

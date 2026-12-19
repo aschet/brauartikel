@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 from matplotlib.ticker import FuncFormatter
 
-import bugu as B
+import bitterness_ratio as B
 from scipy.optimize import brentq
 
 plt.rcParams.update({
