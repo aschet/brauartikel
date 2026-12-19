@@ -1,0 +1,632 @@
+% Copyright 2026 Thomas Ascher
+% SPDX-License-Identifier: CC-BY-4.0
+
+% !TeX program = lualatex
+% !TeX TXS-program:bibliography = biber
+
+\documentclass[a4paper,parskip=half]{scrartcl}
+
+\usepackage[naustrian]{babel}
+\usepackage[naustrian]{datetime2}
+\usepackage{csquotes}
+\usepackage{fontspec}
+\defaultfontfeatures{Renderer=HarfBuzz,Ligatures=NoCommon,Kerning=On}
+\setmainfont{Fira Sans}
+\setsansfont{Fira Sans}
+\setmonofont{Fira Mono}
+\usepackage{amsmath}
+
+\usepackage{unicode-math}
+\setmathfont{Fira Math}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{etoolbox}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,}, group-separator={\,}, per-mode=symbol}
+\DeclareSIUnit{\bittereinheit}{BE}
+\DeclareSIUnit{\gu}{GU}
+\DeclareSIUnit{\plato}{°P}
+\usepackage{graphicx}
+\usepackage{caption}
+\newsavebox{\floatbox}
+\usepackage{enumitem}
+\usepackage[backend=biber,
+style=apa,
+sortcites=true,
+uniquelist=false]{biblatex}
+\usepackage[unicode,
+hidelinks,
+bookmarksopen=true,
+bookmarks=true,
+pdfauthor={Thomas Ascher},
+pdfkeywords={Bier,Bittere,Kennzahl,BU:GU,RBR,Bittereindruck,Stammwürze,Vergärungsgrad,Hopfen},
+pdfusetitle]{hyperref}
+
+\addbibresource{bugu.bib}
+
+\setlist{itemsep=0.2em,topsep=0.3em}
+\AtBeginEnvironment{tabularx}{\hbadness=10000 }
+\emergencystretch=2em
+\setkomafont{disposition}{\normalfont\bfseries}
+
+\addto\extrasnaustrian{
+\def\figureautorefname{Abb.}
+\def\tableautorefname{Tab.}
+\def\equationautorefname{Gl.}
+\def\sectionautorefname{Abschn.}
+\def\subsectionautorefname{Abschn.}
+}
+\addto\captionsnaustrian{
+\renewcommand{\figurename}{Abb.}
+\renewcommand{\tablename}{Tab.}
+}
+
+\setcounter{secnumdepth}{0}
+\newcommand{\BUGU}{\ensuremath{\mathrm{BU{:}GU}}}
+\newcommand{\RBR}{\ensuremath{\mathrm{RBR}}}
+\newcommand{\BEP}{\ensuremath{\mathrm{BE{:}°P}}}
+\newcommand{\VGs}{\ensuremath{\mathit{VG}_{\mathrm{s}}}}
+
+\titlehead{\centering\href{https://braucampus.at}{\includegraphics[width=5cm]{braucampus_logo}}}
+\title{Bittere im Verhältnis zur Stammwürze: BU:GU, RBR und die Faustregel BE = 2 · °P}
+\author{Thomas Ascher <thomas.ascher@gmx.at>}
+\date{\today, \href{http://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+
+\begin{document}
+
+\maketitle
+
+Die Bittere eines Bieres wird in Bittereinheiten (BE, international IBU) angegeben. Dieser Wert
+beschreibt den Gehalt an Bitterstoffen \parencite[S.~362]{Narziss2017}; bei sonst gleichem Bier wird
+ein höherer Wert als bitterer wahrgenommen \parencite{Hahn2018}. Zwischen verschiedenen Bieren kann
+der Bittereindruck bei gleichem Wert aber unterschiedlich sein: \SI{50}{\bittereinheit} sind in einem
+englischen Bitter ein hoher Wert, in einem kräftigen Barleywine dagegen kaum wahrnehmbar
+\parencite[S.~72]{Mosher2009}. Der Bittereindruck hängt unter anderem vom Restextrakt ab: Nach
+\textcite[S.~78]{Hanghofer1999} wird die Geschmacksempfindung durch das Verhältnis zwischen Bittere und
+Restextrakt bestimmt, und ein vollmundiges, süßes Bier verträgt nach \textcite[S.~198]{Strong2011}
+deutlich mehr Bittereinheiten als ein trockenes.
+Als ausgewogen gilt ein Bier, bei dem Bittere und Malzcharakter im Gleichgewicht stehen, als
+malzbetont oder hopfenbetont eines, bei dem eines von beiden überwiegt
+\parencite[S.~164]{Strong2011}.
+
+Um diesen Zusammenhang in einer Zahl auszudrücken, setzen Kennzahlen die Bittereinheiten ins
+Verhältnis zur Stammwürze, also zum gelösten Extrakt der Würze, als Maß für den Malzcharakter. Drei
+sind verbreitet: das in der amerikanischen Heimbrauliteratur eingeführte \BUGU\ (ratio of bitterness
+units to gravity units), die Relative Bitterness Ratio (\RBR), die zusätzlich den Endvergärungsgrad
+und damit den Restextrakt berücksichtigt, und die deutsche Entsprechung, das Verhältnis von
+Bittereinheiten zu Stammwürze. Die Kennzahlen sind nicht genormt, und die Grenzen, ab denen ein Bier
+als ausgewogen, malz- oder hopfenbetont gilt, werden in unterschiedlichen Quellen anders gezogen. In der
+Praxis finden sich alle drei Kennzahlen auch in Software zur Rezeptberechnung.
+
+\section{Stammwürze und Gravity Units}
+\label{sec:grundlagen}
+
+Die Stammwürze ist der Extraktgehalt der Würze vor der Gärung, also die Summe der gelösten
+nichtflüchtigen Bestandteile \parencite{MEBAK2020f}. Üblich ist die Angabe in Gewichtsprozent
+(GG-\%, auch \% mas oder Gew.~\%) beziehungsweise in Grad Plato (°P), das heißt in Gramm Extrakt je
+100 g Würze \parencites[S.~648--649]{Narziss2009}{MEBAK2016}. Im englischen Sprachraum ist
+stattdessen das spezifische Gewicht der Würze gebräuchlich, die original gravity (OG;
+\cite[S.~4]{Holle2010}). Die Gravity Units (GU, auch gravity points) ergeben sich aus dem
+spezifischen Gewicht, indem man 1 subtrahiert und mit 1000 multipliziert (\autoref{eq:gu};
+\cite[S.~29]{Daniels1996}):
+\begin{equation}
+\mathit{GU} = (s_{\mathrm{L}\,20/20} - 1) \cdot 1000
+\label{eq:gu}
+\end{equation}
+Der Wert $s_{\mathrm{L}\,20/20}$ ist das scheinbare spezifische Gewicht der Würze: die scheinbare
+Dichte der Probe bei \SI{20}{°C}, geteilt durch die scheinbare Dichte von Wasser bei \SI{20}{°C}; nach dem L stehen die
+Temperatur der Probe und die des Wassers \parencite{MEBAK2020a}. Für die Umrechnung zwischen °P und
+spezifischem Gewicht gibt es mehrere Gleichungen. Hier werden die beiden Gleichungen nach Lincoln
+\parencite[S.~140\,f.]{Spedding2016} verwendet: \autoref{eq:lincoln-sg} rechnet °P in das spezifische
+Gewicht um, \autoref{eq:lincoln-plato} das spezifische Gewicht in °P:
+\begin{equation}
+s_{\mathrm{L}\,20/20} = \frac{P}{258{,}6 - \frac{P}{258{,}2} \cdot 227{,}1} + 1
+\label{eq:lincoln-sg}
+\end{equation}
+\begin{equation}
+P = -205{,}347\,s_{\mathrm{L}\,20/20}^{2} + 668{,}72\,s_{\mathrm{L}\,20/20} - 463{,}37
+\label{eq:lincoln-plato}
+\end{equation}
+Mit $P$ als Stammwürze in °P ergibt \autoref{eq:lincoln-sg} für \SI{12}{\plato} 1,048, also
+\SI{48}{\gu}. Näherungsweise gilt $\mathit{GU} \approx 4\,P$; für die mittleren Stammwürzen der
+Stile in \autoref{tab:stile}, \SIrange{11,5}{20}{\plato}, wächst der Faktor von 4,02 auf 4,15.
+
+\section{Scheinbarer Endvergärungsgrad und Restextrakt}
+\label{sec:evg}
+
+Der Vergärungsgrad (VG) beschreibt, um wie viel Prozent der ursprünglich vorhandene Extrakt, also
+die Stammwürze, durch die Gärung abgenommen hat \parencite{MEBAK2020c}. Der Endvergärungsgrad ist
+der höchste Vergärungsgrad, den eine Würze erreichen kann; der Vergärungsgrad berechnet sich nach
+folgender Formel (\autoref{eq:evg}; \cite[S.~267]{Narziss2017}):
+\begin{equation}
+\text{VG in \%} =
+\frac{(\text{Extrakt vor der Gärung} - \text{Extrakt der Probe}) \times 100}
+{\text{Extrakt vor der Gärung}}
+\label{eq:evg}
+\end{equation}
+Bei vergorenem Bier zeigt ein Saccharometer nur den scheinbaren Extrakt an, weil der bei der Gärung
+gebildete Alkohol die Dichte vermindert \parencite{MEBAK2020f}. Wird für den Extrakt der Probe der
+scheinbare Extrakt eingesetzt, heißt der Vergärungsgrad scheinbar; er liegt höher als der wirkliche,
+der auf dem wirklichen Extrakt beruht \parencite[S.~267]{Narziss2017}. Im englischen Sprachraum wird
+statt des Extrakts das spezifische Gewicht des Biers angegeben, die final gravity, kurz FG
+\parencite[S.~69]{Holle2010}.
+
+\section{Bittereinheiten}
+\label{sec:be}
+
+Als Bittereinheiten (BE) bezeichnet man ein Summenmaß für die Bitterstoffe im Bier, vor allem für
+die iso-α-Säuren; es wird in einer Größenordnung von \si{\milli\gram\per\litre} angegeben
+\parencite[S.~362]{Narziss2017}. Beim Kochen der Würze isomerisieren die α-Säuren des Hopfens, die
+Humulone, zu den gut löslichen, bitter schmeckenden iso-α-Säuren, den Isohumulonen
+\parencite{Hahn2018,Jaskula2010}. Im Standardverfahren zur Bestimmung der Bittereinheiten werden die Bitterstoffe aus
+einer mit Salzsäure angesäuerten Probe mit iso-Oktan extrahiert \parencite{MEBAK2020b}. Die Extinktion des iso-Oktan-Auszugs
+wird photometrisch bei \SI{275}{\nano\metre} gemessen; bei Bier wird sie mit 50 multipliziert
+\parencite{MEBAK2020b}. Das Verfahren erfasst neben den iso-α-Säuren weitere Bitterstoffe gemeinsam,
+ohne sie nach ihrer Bittere zu gewichten \parencite{Hahn2018}. Bei Bieren aus Hoch-α-Sorten machen
+diese nicht identifizierten Bitterkomponenten etwa \SI{5}{\percent} der Bittereinheiten aus, bei
+Bieren aus Aromasorten bis zu \SI{30}{\percent} \parencite[S.~362]{Narziss2017}. Ein zweites
+Verfahren ist die Hochleistungsflüssigkeitschromatographie (HPLC), bei der die Probe in ihre
+Bestandteile aufgetrennt wird: Sie bestimmt iso-α-, α- und β-Säuren einzeln in
+\si{\milli\gram\per\litre} \parencite{MEBAK2020d}, das Standardverfahren dagegen nur den Summenwert.
+
+Die iso-α-Säuren dienen als Maß für die Bittere, weil ihre Konzentration bei Versuchssuden mit
+frischem Hopfen gut mit der in Verkostungen geschätzten Bittere korrelierte
+\parencite[S.~326]{Rigby1955}. Die Reihenfolge zweier Biere in der Verkostung widersprach allerdings
+gelegentlich der Reihenfolge der Analysewerte \parencite[S.~332]{Rigby1955}.
+
+Neben den Isohumulonen gehen Humulinone, die oxidierten Humulone, und unveränderte Humulone in den
+Wert der Bittereinheiten ein \parencite{Hahn2018}. Humulinone sind etwa zu zwei Dritteln so bitter
+wie Isohumulone \parencite{Algazzali2016} und gelangen vor allem beim Hopfenstopfen ins Bier, der
+Hopfenzugabe nach dem Kochen \parencite{Maye2016}. Humulone sind in Bier kaum löslich und nicht
+bitter, erhöhen aber den Wert der Bittereinheiten, weil sie bei \SI{275}{\nano\metre} absorbieren
+\parencite{Hahn2018}.
+
+Für die photometrische Messung von Bier nennt die MEBAK bei einem Mittelwert von
+\SI{30}{\bittereinheit} eine Wiederholgrenze von \SI{0,9}{\bittereinheit}: Zwei Messungen derselben
+Bierprobe im selben Labor weichen mit \SI{95}{\percent} Wahrscheinlichkeit höchstens um diesen Wert
+voneinander ab. Zwischen verschiedenen Laboren gilt die Vergleichsgrenze von
+\SI{4,7}{\bittereinheit} \parencite{MEBAK2020b}.
+
+Für Rezepte im Heimbrauumfeld liegen in der Regel keine gemessenen Bittereinheiten vor; sie werden aus Hopfengabe,
+Alphasäuregehalt, Kochzeit und Stammwürze geschätzt \parencite[S.~76]{Daniels1996}. Dafür gibt es
+verschiedene Modelle, die für dasselbe Rezept unterschiedliche Bittereinheiten ergeben: In einem
+Rechenbeispiel mit einer Hopfengabe sechs Minuten vor Kochende, nach der die Würze noch zehn Minuten
+natürlich abkühlt, ergibt das Modell von Tinseth \SI{14}{\bittereinheit}, weil es die Zeit nach
+Kochende nicht berücksichtigt, das mIBU-Modell \SI{26}{\bittereinheit} \parencite{Hosom2015}. Bei 18
+gemessenen Bieren von 20 bis \SI{70}{\bittereinheit} betrug die mittlere quadratische Abweichung der
+Schätzung \SI{20,4}{\bittereinheit} nach Tinseth und \SI{12,3}{\bittereinheit} nach Garetz
+\parencite{Hosom2021}.
+
+\section{Einflussgrößen auf den Bittereindruck}
+\label{sec:wahrnehmung}
+
+Der wahrgenommene Bittereindruck folgt den Bittereinheiten nur näherungsweise \parencite{Hahn2018}.
+Eine erste Ursache liegt in der Wahrnehmung selbst: Die Schwelle, ab der Bittere überhaupt
+wahrnehmbar ist, streut zwischen Personen. \textcite{Kolpin2009} bestimmten sie für iso-α-Säuren in
+einem ungehopften Lagerbier bei 14 Personen. Die Gruppenschwelle lag bei
+\SI{7,1}{\milli\gram\per\litre}; die Standardabweichung der Einzelschwellen entsprach einem Bereich
+von 4,5 bis \SI{11,2}{\milli\gram\per\litre}.
+
+Eine zweite Ursache liegt in der Zusammensetzung des Biers. \textcite{Hahn2018} verglichen bei 121
+amerikanischen Bieren aus dem Handel, vor allem stark gehopften, die Bitterintensität mit gemessenen
+Werten. Zwei geschulte Panels bewerteten 30 beziehungsweise 104 Biere, 13 davon in beiden Studien, auf einer Skala von 0 bis 20. Bis etwa \SI{50}{\bittereinheit} stieg
+die bewertete Intensität annähernd linear mit den Bittereinheiten, darüber flacher. Anschließend
+wurde untersucht, welche Messgrößen die bewertete Intensität am besten vorhersagen. Zur
+Auswahl standen sieben Größen: Restextrakt (gemessen als wirklicher Extrakt), Ethanol, pH-Wert,
+Humulone, Isohumulone, Humulinone und Gesamtpolyphenole. Als stärkste Prädiktoren erwiesen sich
+Isohumulone, Humulinone und Ethanol; die Summe aus Isohumulonen und Humulinonen erklärte zusammen
+mit dem Alkoholgehalt die bewertete Intensität nahezu ebenso gut wie die Bittereinheiten.
+
+Neben den Isohumulonen wirken weitere Inhaltsstoffe des Hopfens auf den Bittereindruck. Die
+Polyphenole des Hopfens beeinflussen Vollmundigkeit und Bittere, und gealterter Hopfen kann eine
+herbe, unangenehme Bittere bewirken \parencite[S.~193]{Narziss2017}. Auch die Art der Bittere hängt
+von der Hopfung ab: Ein Sensorikpanel beschrieb zehn von 34 untersuchten kommerziellen Lagerbieren;
+Biere mit hohem Gehalt an Polyphenolen und Hopfenbittersäuren galten als rau und zunehmend,
+herkömmlich gehopfte als scharf und sofort einsetzend \parencite{Oladokun2016}.
+
+Hinzu kommen die übrigen Bestandteile des Biers. Süße und Bittere unterdrücken sich gegenseitig; in
+Mischlösungen unterdrückt die Zuckersüße die übrigen Geschmacksqualitäten am stärksten
+\parencite{Green2010}. Im Bier stammt die Süße vom Restextrakt, der vor allem aus unvergärbaren
+Kohlenhydraten besteht, den Dextrinen, längerkettigen Zuckern; ihr Abbau im Mund lässt manche Biere
+süß erscheinen \parencite{Hahn2018}. Stärker gehopfte Biere weisen meist mehr Restextrakt auf, mit
+dem Brauereien die Bittere ausgleichen \parencite{Hahn2018}. Zur Vollmundigkeit tragen Dextrine,
+Restzucker, Alkohol und Bierkolloide (fein verteilte Eiweiß-, Polyphenol- und Kohlenhydratteilchen)
+bei \parencite[S.~364\,f.]{Narziss2017}; ob ein Bier süßlich ausklingt, hängt vom Verhältnis der
+Hopfenbitterstoffe zu den Restkolloiden ab \parencite[S.~365]{Narziss2017}.
+
+Auch Alkohol, Kohlensäure und Temperatur verändern die Wahrnehmung. Ethanol verstärkt den
+Bittereindruck \parencite{Hahn2018}. Niedrige Verkostungstemperaturen verstärken die Wahrnehmung von
+Bittere, Kohlensäure und Adstringenz
+\parencite[S.~706]{Stewart2018}.
+
+Schließlich tragen Malz und Brauwasser zur Bittere bei. Beim Rösten des Malzes entstehen bittere
+Röstprodukte, die Assamare; ihr wasserdampfflüchtiger Anteil wird durch Wasserzugabe gegen Ende des
+Röstens oder im Vakuum entfernt \parencite[S.~97]{Narziss2017}. Röstmalz kann einen unangenehmen
+Bittergeschmack haben; bei geschältem Röstmalz entsteht bei gleicher Farbe weniger Röstbittere im
+Bier, und Weizenröstmalz schmeckt weicher \parencite[S.~12]{Narziss2009}. Beim Brauwasser
+beeinflussen die gelösten Ionen die Bittere: Calcium verstärkt sie \parencite[S.~129]{Narziss2024};
+Sulfate machen das Bier trockener und bitterer, Chlorid voller und weicher
+\parencite[S.~59\,f.]{Narziss2009}. In einer sensorischen Prüfung nahm die Bittere bei einem
+Verhältnis von Chlorid zu Sulfat von 1:2 zu und bei 2:1 ab \parencite[S.~83]{Stewart2018}.
+
+\section{Historische Hopfendosierung}
+\label{sec:historisch}
+
+Bevor es Messverfahren für Bitterstoffe gab, dosierte man den Hopfen nach Gewicht und stimmte ihn
+auf die Stärke des Bieres ab. \textcite[S.~89--92]{Roberts1846} bezog in \enquote{The Scottish Ale-Brewer and Practical Maltster}
+über das Brauen schottischer Ales die Gabe auf das Malz und gab sie in Pfund je Quarter an. Je nach Güte des Ales
+und Jahreszeit nannte Roberts vier bis acht Pfund, für das beste Ale im Winter sechs. Bei den eigenen
+Suden richtete sich die Gabe nach dem spezifischen Gewicht der Würze: Sie stieg mit der Stärke der
+Würze von sieben auf zehn Pfund je Quarter, stärkere Würzen erhielten also mehr Hopfen.
+
+Das Lehrbuch von \textcite[S.~220]{Krandauer1914} führte die Hopfenmenge je Zentner Malz nach der
+Stärke der Würze in Prozent Balling auf: 0,75 bis 1 Pfund bei Winter- und Schankbier mit 11 bis 12
+Prozent, 1,25 bis 2 Pfund bei Lagerbier mit 12 bis 14 Prozent und 1,25 bis 1,5 Pfund bei Bockbier
+mit 16 bis 18 Prozent. Die gewählte Menge hing außerdem von den Vorlieben der Kundschaft, der Güte des
+Hopfens, dem Charakter des Bieres und der Lagerzeit ab \parencite[S.~218\,f.]{Krandauer1914}.
+
+Die Angabe in Gramm Hopfen je Hektoliter Bier war nach \textcite[S.~569]{Narziss2009} früher von
+großer Bedeutung, sagte aber wegen der unterschiedlichen Bitterstoffgehalte der Hopfen und der
+Ausnutzung wenig aus.
+
+\section{BU:GU}
+\label{sec:bugu}
+
+Ein dem \BUGU\ ähnlicher Ansatz ist die \enquote{Wheeler's Bitterness Constant} aus Graham Wheelers Buch
+\enquote{Home Brewing} von 1990; sie wird in einem Kommentar zu \textcite{Dredge2012} genannt.
+\textcite[S.~35]{Mosher1994} stellt in seinem Buch \enquote{The Brewer's Companion} von 1994 das
+Verhältnis von
+Bittereinheiten zu Stammwürze in einem Diagramm dar, in dem das spezifische Gewicht der Würze (1,030 bis 1,100,
+nach \autoref{eq:lincoln-plato} etwa 8 bis 24\,°P) gegen die Bittereinheiten (10 bis 60) aufgetragen ist. Das Verhältnis
+trägt dort die Bezeichnung \enquote{IBU per degree of gravity}; Linien gleichen Verhältnisses
+unterteilen das Diagramm in fünf Klassen von extrem malzig bis extrem hopfig, und eine Legende ordnet
+den Klassen Bierstile zu.
+Zwei Jahre später führt \textcite[S.~126]{Daniels1996} das Verhältnis von Bittereinheiten zur Stammwürze als
+\enquote{BU:GU ratio} ein, als Kennzahl für das Gleichgewicht der Stile in den Stilanalysen von
+\enquote{Designing Great Beers}. Diese stützen sich auf Daten kommerzieller Biere und auf Rezepte der
+zweiten Wertungsrunde der National Homebrew Competition von 1993 und 1994. Die Bittereinheiten der
+Rezepte berechnete Daniels nach seiner eigenen Methode \parencite[S.~79--81, 126]{Daniels1996}.
+
+Das \BUGU\ ist der Quotient aus den Bittereinheiten und der Stammwürze in GU
+(\autoref{eq:gu}, \autoref{eq:bugu}; \cite[S.~126]{Daniels1996}):
+\begin{equation}
+\BUGU = \frac{\mathit{BE}}{\mathit{GU}}
+\label{eq:bugu}
+\end{equation}
+BU (bitterness units) entspricht den Bittereinheiten. Ein Pale Ale mit einem spezifischen Gewicht
+von 1,050 und \SI{40}{\bittereinheit} hat somit ein \BUGU\ von $40/50 = 0{,}8$. Nach \textcite[S.~126]{Daniels1996} liegt das \BUGU\ typischerweise
+zwischen 0,20 und 1,20.
+
+Der Nutzen der Kennzahl liegt im Vergleich: Weil die Bittere auf die Stammwürze bezogen ist, lassen
+sich auch Stile mit stark schwankender Stammwürze, etwa Old Ales oder die Familie der Bitter und
+Pale Ales, mit einer einzigen Kennzahl beschreiben \parencite[S.~125\,f.]{Daniels1996}.
+Das Verhältnis erlaubt außerdem, ein Rezept auf eine andere Stammwürze umzurechnen. Behält man das
+\BUGU\ bei, bleibt in der Regel das Gleichgewicht erhalten \parencite[S.~196]{Strong2011}; die
+Bittereinheiten für die neue Stammwürze ergeben sich durch Umstellen von \autoref{eq:bugu}:
+\begin{equation}
+\mathit{BE} = \BUGU \cdot \mathit{GU}
+\label{eq:ziel}
+\end{equation}
+\textcite[S.~262]{Daniels1996} nennt Zielwerte des \BUGU, etwa 0,75 bis 0,80 für tschechisches Pilsner; bei
+einer Stammwürze von \SI{12,4}{\plato} (\SI{50}{\gu}, \autoref{eq:lincoln-plato}) ergeben sich nach
+\autoref{eq:ziel} 37,5 bis \SI{40}{\bittereinheit}.
+
+\subsection{Klassifikation}
+\label{sec:bereiche}
+
+\textcite{Daniels1996} nennt für jeden Stil Mittelwert und Spanne der ausgewerteten Rezepte, aber
+keine Klassen. \textcite[S.~35]{Mosher1994} teilt das \BUGU\ in fünf Klassen: 0,28 bis 0,37 extrem
+malzig (die Legende nennt 0,30 als Untergrenze), bis 0,44 leicht malzig, bis 0,53 ausgewogen, bis 0,66
+leicht hopfig und bis 0,87 extrem hopfig. \textcite[S.~164]{Strong2011} unterscheidet drei Gruppen:
+bitter betonte Stile hätten meist 0,6 oder mehr, malzige Biere meist 0,45 oder weniger, ausgewogene
+lägen dazwischen. Strong schränkt ein, die Formel funktioniere am besten bei ähnlichen
+Endvergärungsgraden. Die Klasse ausgewogen hat bei \textcite{Mosher1994} die Mitte 0,485 und bei
+\textcite{Strong2011} die Mitte 0,525; beide Bereiche enthalten den Wert 0,5.
+
+\subsection{Einschränkungen}
+
+Nach \textcite[S.~164, 198]{Strong2011} ist das \BUGU\ nur eine grobe Näherung des Gleichgewichts eines
+Bieres. Am besten eignet es sich für Biere mit ähnlichem Endvergärungsgrad, da Restsüße die
+wahrgenommene Bittere mindert: Bei höherem Endextrakt wirkt derselbe Wert der Bittereinheiten schwächer
+als in einem trockenen Bier. Strong schlägt als zweites Maß das Verhältnis der Bittereinheiten zur FG
+vor (BU:FG). Hinzu kommen weitere Größen, die das Gleichgewicht beeinflussen und weder die Stammwürze noch die
+Bittereinheiten abbilden: Alkohol und Röstmalz können eine scharfe Bittere hervorrufen, fruchtige Ester
+verstärken die wahrgenommene Süße, und Säure lässt ein Bier bitterer erscheinen. Phenole und Tannine
+wirken adstringierend und bitter und verstärken die scheinbare Bittere.
+
+Werden die Bittereinheiten nicht analytisch bestimmt, sondern aus dem Rezept geschätzt, hängt das \BUGU\
+zusätzlich vom verwendeten Schätzmodell ab: Dasselbe Rezept liefert je nach Verfahren unterschiedliche
+Werte.
+
+\section{Relative Bitterness Ratio (RBR)}
+\label{sec:rbr}
+
+Die RBR wurde am 13.~Januar 2012 auf einer unter dem Namen Mad Alchemist betriebenen Webseite und
+gleichlautend im Forum HomebrewTalk vorgestellt \parencite{Shwayder2012,HBT2012}. Shwayder gibt an, sie
+selbst beim Rezeptentwurf zu verwenden, und leitet sie vom gebräuchlichen \BUGU\ ab
+\parencite{Shwayder2012}.
+
+Das \BUGU\ berücksichtigt den Vergärungsgrad und damit den Restextrakt nicht
+\parencite{Shwayder2012}. Als Beispiel nennt Shwayder ein Bier aus einer Würze mit dem spezifischen
+Gewicht 1,050 und \SI{25}{\bittereinheit}, dessen \BUGU\ 0,5 beträgt: Wird die Würze dieses Bieres
+einmal auf einen scheinbaren Endvergärungsgrad von \SI{80}{\percent} und einmal auf \SI{60}{\percent}
+vergoren, weist das zweite Bier bei gleichem \BUGU\ einen höheren Restextrakt auf, und die
+wahrgenommene Bittere fällt geringer aus \parencite{Shwayder2012}. Die RBR berücksichtigt diesen Effekt,
+indem sie das \BUGU\ mit einem Faktor multipliziert, der vom scheinbaren Endvergärungsgrad $\VGs$ nach
+\autoref{eq:evg} in Prozent abhängt (\autoref{eq:rbr}; \cite{Shwayder2012}):
+\begin{equation}
+\RBR = \BUGU \cdot \left(1 + \frac{\VGs - 76{,}55}{100}\right)
+\label{eq:rbr}
+\end{equation}
+Den Bezugswert \SI{76,55}{\percent} bildet \textcite{Shwayder2012} aus den Richtlinien des
+\textcite{BJCP2008}, kurz BJCP: Für
+jeden der 73 Stile mit vollständigen Angaben wird aus dem Mittelwert der Spanne des spezifischen
+Gewichts der Würze (OG) und des Biers (FG) der scheinbare Endvergärungsgrad des Stils berechnet. Der
+Bezugswert ist der Mittelwert dieser Werte über alle Stile.
+
+Nach demselben Verfahren ergibt sich für die aktuellen Richtlinien des \textcite{BJCP2021} ein Bezugswert von
+\SI{77,44}{\percent}, für die der \textcite{BA2026} von \SI{76,12}{\percent} und für die
+Kategoriebeschreibungen des \textcite{EBS2026} von \SI{75,08}{\percent}.%
+\footnote{Auswertung siehe \url{https://github.com/aschet/beer-style-ranges}}
+Je nach Richtlinie unterscheidet sich der Bezugswert damit um etwa zwei Prozentpunkte.
+
+Für untergärige Biere nennen \textcite[S.~138]{Narziss2017} scheinbare Endvergärungsgrade von 78 bis
+\SI{85}{\percent} bei hellen und 68 bis \SI{75}{\percent} bei dunklen Bieren, insgesamt also von 68
+bis \SI{85}{\percent}. Der Mittelwert der Grenzen beträgt \SI{76,5}{\percent} und liegt damit nahe am
+Bezugswert der RBR. Innerhalb der Spanne weicht die RBR (\autoref{eq:rbr}) bei dunklen Bieren um bis zu
+\SI{9}{\percent} nach unten vom \BUGU\ ab, bei hellen Bieren um bis zu \SI{8}{\percent} nach oben.
+
+Neben der RBR beschreibt \textcite{Shwayder2012} weitere Kennzahlen, darunter BU:RE, die
+Bittereinheiten geteilt durch den wirklichen Restextrakt ($\mathit{RE}$) in GG-\%, und zieht diese
+den übrigen vor, weil ihre Werte für die Stile der BJCP-Richtlinien von 2008 ungefähr zwischen 1 und
+10 liegen.
+
+\subsection{Klassifikation}
+
+\textcite{Shwayder2012} gibt für die RBR keine Klassen an. Wie beim \BUGU\ bedeuten höhere Werte eine
+stärkere, niedrigere eine geringere Bittere, und ein Wert von etwa 0,5 gilt als
+ausgewogen. Für die Stile der BJCP-Richtlinien von 2008 reicht die durchschnittliche RBR eines Stils von 0,113 bei
+Fruit Lambic bis 1,135 bei Imperial IPA \parencite{HBT2012}.
+
+\subsection{Einschränkungen}
+
+Die RBR setzt voraus, dass die wahrgenommene Bittere linear mit dem scheinbaren Endvergärungsgrad
+zunimmt (\autoref{eq:rbr}). Einen Beleg dafür nennt \textcite{Shwayder2012} nicht.
+Zudem bedeutet ein gleicher scheinbarer Endvergärungsgrad nicht gleiche Süße oder Vollmundigkeit, denn
+der Restextrakt kann unterschiedlich zusammengesetzt sein: Dextrine entstehen beim Maischen vor allem
+durch die α-Amylase aus der Stärke \parencite[S.~138]{Narziss2017}, die Hefe nimmt sie nicht auf
+\parencite[S.~237]{Narziss2017}, und sie tragen neben Restzucker, Alkohol und Bierkolloiden zur
+Vollmundigkeit bei \parencite[S.~364\,f.]{Narziss2017}.
+
+Mit dem Endvergärungsgrad steigt auch der Ethanolgehalt, und Ethanol verstärkt die Bittere. Bei \textcite{Hahn2018} gehörte der Alkoholgehalt zu den
+wichtigsten Vorhersagegrößen der bewerteten Bittere und verbesserte die Vorhersage geringfügig, aber
+signifikant. Zum Einfluss des Restextrakts, der ebenfalls gemessen wurde, treffen die Autoren keine eigene
+Aussage. Sie weisen darauf hin, dass die Bittere verstärkende Wirkung von Ethanol bei kommerziellen Bieren
+ein Störfaktor sein kann, weil viele Biere mit steigender Hopfung sowohl mehr Restextrakt als auch mehr
+Ethanol enthalten.
+
+Abgesehen vom Restextrakt gelten für die Bittere dieselben Einschränkungen wie beim \BUGU.
+
+\section{BE = 2 · °P}
+\label{sec:deutsch}
+
+In der deutschsprachigen Heimbrauliteratur beschreibt \textcite[S.~78]{Hanghofer1999} in
+seinem Buch \enquote{Bier brauen nach eigenem Geschmack} von 1999 die Faustregel $\mathit{BE} = 2 \cdot P$: Das
+Verhältnis von Bittere und Restextrakt bestimmt die Geschmacksempfindung, und die Bittere ist
+ausgewogen und neutral, wenn die Bittereinheiten doppelt so hoch sind wie die Stammwürze in °P;
+höhere Werte betonen die Bittere, niedrigere den malzigen Charakter. Die Näherung gilt für
+scheinbare Endvergärungsgrade von etwa \SI{75}{\percent}. Höher vergorene Biere enthalten weniger Restextrakt, sodass die Bittere durch den
+trockeneren Charakter schon bei niedrigeren Bittereinheiten hervortritt; niedriger vergorene
+benötigen eine stärkere Hopfung.
+
+Die Faustregel beschreibt das Verhältnis der Bittereinheiten zur Stammwürze in °P (\BEP).
+Wegen $\mathit{GU} \approx 4\,P$ entspricht sie einem \BUGU\ von etwa 0,5, das als ausgewogen gilt. Der
+zugrunde liegende Endvergärungsgrad von etwa \SI{75}{\percent} liegt nahe am Bezugswert der RBR von
+\SI{76,55}{\percent} (\autoref{eq:rbr}), bei dem die RBR mit dem \BUGU\ übereinstimmt. Einen
+einheitlichen Namen hat dieses Verhältnis nicht.
+Programme zur Rezeptberechnung geben es nicht als Kennzahl, sondern als Klasse in Textform aus, die
+sich in Bezeichnung und Herleitung unterscheidet. Der Brew Recipe Developer \parencite{BRD2016}
+bezeichnet sie als \enquote{Bitterempfinden} und leitet sie aus einer um den Endvergärungsgrad
+korrigierten Zielbittere ab, der IBU-Rechner von \textcite{MMuM} bezeichnet sie als
+\enquote{wahrgenommene Bittere} und ordnet sie unmittelbar dem Verhältnis zu.
+
+\subsection{Bitterempfinden nach Weiss}
+
+\textcite{HBForum2015} unterscheidet fünf Stufen der Bittere: sehr mild, mild, ausgewogen, herb und sehr
+herb, mit den Faktoren $f = 0{,}5$, $0{,}75$, $1{,}0$, $1{,}25$ und $1{,}5$. Der Faktor wird auf $2P$
+angewendet, das Doppelte der Stammwürze in °P, und ergibt die Zielbittere
+$\mathit{BE}_{\mathrm{Ziel}} = f \cdot 2P$ in \si{\bittereinheit}. Der scheinbare Endvergärungsgrad
+$\VGs$ in Prozent geht über eine Korrektur der Zielbittere mit dem Bezugswert \SI{85}{\percent} ein
+(\autoref{eq:brd}):
+\begin{equation}
+\mathit{BE}_{\mathrm{korr}} = \mathit{BE}_{\mathrm{Ziel}} \cdot \left(1 + \frac{85 - \VGs}{100}\right)
+\label{eq:brd}
+\end{equation}
+Die Korrektur berücksichtigt den scheinbaren Endvergärungsgrad wie die RBR (\autoref{eq:rbr}) und
+entspricht dieser näherungsweise mit dem Bezugswert \SI{85}{\percent} statt \SI{76,55}{\percent}.
+Dieser Wert entspricht der oberen Grenze der scheinbaren Endvergärungsgrade untergäriger Biere von
+68 bis \SI{85}{\percent} \parencite[S.~138]{Narziss2017}. Innerhalb dieser Spanne vermindert die
+Korrektur die Zielbittere daher nie, sondern erhöht sie um bis zu \SI{17}{\percent}; bei niedrigerem
+Endvergärungsgrad wirkt dieselbe Bittere schwächer, und der Zielwert steigt.
+Für ein \enquote{sehr herbes} Bier mit \SI{14}{\plato} ergibt sich die Zielbittere
+$1{,}5 \cdot 2 \cdot 14 = \SI{42}{\bittereinheit}$ und nach \autoref{eq:brd} bei \SI{75}{\percent}
+scheinbarem Endvergärungsgrad $42 \cdot (1 + (85 - 75)/100) = \SI{46,2}{\bittereinheit}$.
+\textcite{HBForum2015} bezeichnet die Formeln als hinreichend genau, um sich eine erste Orientierung zu
+verschaffen.
+Der Brew Recipe Developer gibt die Einstufung seit Version 2.0.3 (2013) im Reiter Hopfen als Text im
+Feld \enquote{Bitterempfinden} aus \parencite{BRD2016}. Liegen die Bittereinheiten zwischen den
+Schwellen zweier Stufen, nennt das Programm beide Stufen, etwa \enquote{mild bis ausgewogen}.
+
+\subsection{Wahrgenommene Bittere nach Wolf}
+
+Der IBU-Rechner von \textcite{MMuM} stuft das Verhältnis der berechneten Bittere zur Stammwürze in
+°P in fünf Klassen ein: unter 1,0 sehr mild, 1,0 bis 1,5 mild, 1,5 bis 2,5 ausgewogen, 2,5 bis 3,0
+moderat herb und über 3,0 sehr herb. Das Verhältnis gibt nach Wolf den zu erwartenden Bittereindruck
+näherungsweise wieder; ein Verhältnis von etwa 2 gilt als ausgewogen. Das entspricht der bei
+\textcite{Hanghofer1999} beschriebenen Faustregel. Einordnen lassen sich die Werte 2 und 3 anhand von \autoref{tab:stile}: Helles und Export liegen nahe am
+Wert 2, Pilsner nahe am Wert 3.
+
+\section{Vergleich der Klassifikationen}
+\label{sec:vergleich}
+
+\autoref{fig:baender} und \autoref{tab:skalen} stellen die Klassifikationen der Bittere von
+\citeauthor{Mosher1994}, \citeauthor{Strong2011}, \citeauthor{MMuM} und \citeauthor{HBForum2015}
+gegenüber. Die Skalen von \citeauthor{Mosher1994} und \citeauthor{Strong2011} beziehen sich auf das \BUGU,
+die von \citeauthor{MMuM} und \citeauthor{HBForum2015} auf das Verhältnis der Bittereinheiten zur Stammwürze
+in °P (\BEP); mit $\mathit{GU} \approx 4\,P$ werden sie ineinander umgerechnet. Von den
+Skalen berücksichtigt nur die von \citeauthor{HBForum2015} den scheinbaren Endvergärungsgrad;
+dargestellt sind ihre Zielwerte für \SI{85}{\percent}, bei dem die Korrektur entfällt. Die Klasse
+ausgewogen reicht bei \citeauthor{Mosher1994} von 0,44 bis 0,53 und bei \citeauthor{Strong2011} von
+0,45 bis 0,6. Bei \citeauthor{MMuM} reicht sie von 0,38 bis 0,63 und umfasst damit beide Bereiche.
+
+\begin{figure}[ht]
+\centering
+\begin{lrbox}{\floatbox}
+\includegraphics[width=\textwidth]{fig_baender}
+\end{lrbox}
+\usebox{\floatbox}
+\captionsetup{width=\wd\floatbox}
+\caption{Klassen zur Einstufung der Bittere auf den Skalen \BUGU\ und \BEP.}
+\label{fig:baender}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\begin{lrbox}{\floatbox}
+\begin{tabular}{ll@{\hspace{1.5em}}r@{\hspace{1.5em}}r}
+\toprule
+\multicolumn{1}{l}{\textbf{Quelle}} & \multicolumn{1}{l}{\textbf{Wertung}} &
+\multicolumn{1}{r@{\hspace{1.5em}}}{\textbf{BU:GU}} & \multicolumn{1}{r}{\textbf{BE:°P}} \\
+\midrule
+\textcite[S.~35]{Mosher1994} & extrem malzig & $0{,}28$–$0{,}37$ & $1{,}12$–$1{,}48$ \\
+ & leicht malzig & $0{,}37$–$0{,}44$ & $1{,}48$–$1{,}76$ \\
+ & ausgewogen & $0{,}44$–$0{,}53$ & $1{,}76$–$2{,}12$ \\
+ & leicht hopfig & $0{,}53$–$0{,}66$ & $2{,}12$–$2{,}64$ \\
+ & extrem hopfig & $0{,}66$–$0{,}87$ & $2{,}64$–$3{,}48$ \\
+\midrule
+\textcite[S.~164]{Strong2011} & malzig & $\le 0{,}45$ & $\le 1{,}80$ \\
+ & ausgewogen & $0{,}45$–$0{,}60$ & $1{,}80$–$2{,}40$ \\
+ & bitter & $\ge 0{,}60$ & $\ge 2{,}40$ \\
+\midrule
+\textcite{MMuM} & sehr mild & $<0{,}25$ & $<1{,}00$ \\
+ & mild & $0{,}25$–$0{,}38$ & $1{,}00$–$1{,}50$ \\
+ & ausgewogen & $0{,}38$–$0{,}63$ & $1{,}50$–$2{,}50$ \\
+ & moderat herb & $0{,}63$–$0{,}75$ & $2{,}50$–$3{,}00$ \\
+ & sehr herb & $>0{,}75$ & $>3{,}00$ \\
+\midrule
+\textcite{HBForum2015} & sehr mild & $0{,}25$ & $1{,}00$ \\
+bei \VGs\ = \SI{85}{\percent} & mild & $0{,}38$ & $1{,}50$ \\
+ & ausgewogen & $0{,}50$ & $2{,}00$ \\
+ & herb & $0{,}63$ & $2{,}50$ \\
+ & sehr herb & $0{,}75$ & $3{,}00$ \\
+\bottomrule
+\end{tabular}
+\end{lrbox}
+\captionsetup{width=\wd\floatbox}
+\caption{Klassen zur Einstufung der Bittere mit ihren Grenzwerten als \BUGU\ und \BEP.}
+\label{tab:skalen}
+\usebox{\floatbox}
+\end{table}
+
+\autoref{tab:stile} nennt nach \textcite{EBS2026} für je zwei Stile aus jeder Klasse von
+\textcite[S.~35]{Mosher1994} das \BUGU, die RBR (\autoref{eq:rbr}) und das \BEP, berechnet aus der Mitte der Spannen von
+Stammwürze und Bittereinheiten, sowie den scheinbaren Endvergärungsgrad $\VGs$ aus dem Mittel des
+scheinbaren Restextrakts.
+
+\begin{table}[ht]
+\centering
+\begin{lrbox}{\floatbox}
+\small
+\input{tab_stile}
+\end{lrbox}
+\captionsetup{width=\wd\floatbox}
+\caption{Kennzahlen verschiedener Stile nach \textcite{EBS2026}.}
+\label{tab:stile}
+\usebox{\floatbox}
+\end{table}
+
+\autoref{fig:stile} stellt die Stile im Raster der Klassen von \textcite[S.~35]{Mosher1994} dar. Der Balken
+zeigt die Spanne der Bittereinheiten des Stils bei mittlerer Stammwürze. Die RBR ist mit dem
+scheinbaren Endvergärungsgrad der Mittelwerte berechnet.
+Die Mitten der Stile verteilen sich auf alle fünf Klassen und folgen dem zu erwartenden
+Bittereindruck: Hefeweizen hell und Baltic Porter liegen in der Klasse extrem malzig, Pilsner und
+Ležák in der Klasse extrem hopfig. Die Spannen überdecken jeweils mehrere Klassen. Die RBR weicht höchstens um etwa $0{,}04$ ab und verschiebt nur Helles knapp in die Klasse
+ausgewogen und Ležák in die Klasse leicht hopfig.
+
+\begin{figure}[ht]
+\centering
+\begin{lrbox}{\floatbox}
+\includegraphics[width=\textwidth]{fig_stile}
+\end{lrbox}
+\usebox{\floatbox}
+\captionsetup{width=\wd\floatbox}
+\caption{Kennzahlen verschiedener Stile nach \textcite{EBS2026} im Raster der Klassen von
+\textcite[S.~35]{Mosher1994}.}
+\label{fig:stile}
+\end{figure}
+
+\section{Rechenbeispiel}
+\label{sec:praxis}
+
+Ein Rezept hat eine Stammwürze von \SI{11,9}{\plato} (spezifisches Gewicht 1,048), eine aus den
+Hopfengaben berechnete Bittere von \SI{30}{\bittereinheit} und einen erwarteten scheinbaren Endvergärungsgrad von
+$\VGs = \SI{80}{\percent}$.
+Mit \autoref{eq:gu}, \autoref{eq:bugu} und \autoref{eq:rbr} sowie dem Quotienten aus Bittereinheiten und $P$ ergibt sich:
+\begin{align*}
+\mathit{GU} &= (1{,}048 - 1) \cdot 1000 = 48, \\
+\BUGU &= \frac{30}{48} = 0{,}625, \\
+\frac{\mathit{BE}}{P} &= \frac{30}{11{,}9} = 2{,}52, \\
+\RBR &= 0{,}625 \cdot \left(1 + \frac{80 - 76{,}55}{100}\right) = 0{,}647.
+\end{align*}
+Die Einordnung hängt von der Skala ab (\autoref{tab:skalen}): Nach \citeauthor{Strong2011} ist
+0,625 bitter (über 0,6), nach \citeauthor{Mosher1994} leicht hopfig (0,53 bis 0,66), nach
+\citeauthor{MMuM} moderat herb (2,5 bis 3,0; der Wert 2,52 liegt an der Untergrenze). Nach
+\citeauthor{HBForum2015} beträgt die Zielbittere der Stufe ausgewogen (Faktor $f = 1$) zunächst
+$2P = 2 \cdot 11{,}9 = \SI{23,8}{\bittereinheit}$. Die Korrektur nach \autoref{eq:brd} mit
+$\VGs = \SI{80}{\percent}$ multipliziert sie mit $1 + (85 - 80)/100 = 1{,}05$ und ergibt
+\SI{25,0}{\bittereinheit}. Die \SI{30}{\bittereinheit} des Rezepts entsprechen dem $1{,}2$-Fachen
+dieses Werts und liegen damit zwischen den Stufen ausgewogen und herb ($f = 1{,}25$:
+$1{,}25 \cdot 25{,}0 = \SI{31,3}{\bittereinheit}$), nahe der Stufe herb. Alle Skalen stufen das Bier
+oberhalb der Klasse ausgewogen ein.
+
+\section{Zusammenfassung}
+\label{sec:zusammenfassung}
+
+Bittereinheiten messen den Gehalt an Bitterstoffen und geben den Bittereindruck näherungsweise
+wieder: Bis etwa \SI{50}{\bittereinheit} steigt die Intensität annähernd linear mit
+ihnen. Der Bittereindruck hängt jedoch von weiteren Größen ab: von
+Inhaltsstoffen des Hopfens wie Polyphenolen und Humulinonen, vom Alkoholgehalt, von Kohlensäure und
+Trinktemperatur, vom Restextrakt, von der Malzzusammenstellung und vom Brauwasser. Hinzu kommt, dass
+die Schwelle der Wahrnehmung zwischen Personen streut.
+Der Beitrag der einzelnen Größen zum Bittereindruck ist bislang nicht umfassend quantifiziert. Ein
+Modell zur Schätzung des Bittereindrucks, das alle diese Größen einbezieht, steht daher aus.
+
+Im amerikanischen und im deutschsprachigen Heimbrauumfeld wird der Bittereindruck mit ähnlichen
+Berechnungen abgeschätzt: Die Bittereinheiten werden ins Verhältnis zur Stammwürze gesetzt und
+teilweise zusätzlich linear um den scheinbaren Endvergärungsgrad korrigiert. Für die der Korrektur
+zugrunde liegende Annahme eines linearen Zusammenhangs zwischen Endvergärungsgrad und wahrgenommener
+Bittere nennen die ausgewerteten Quellen keinen Beleg. Die Skalen und ihre
+Klassen unterscheiden sich: Englischsprachige trennen malzige von hopfigen beziehungsweise bitteren
+Bieren, deutschsprachige stufen die Intensität des Bittereindrucks von sehr mild bis sehr herb ab. Die
+Klasse ausgewogen liegt jedoch bei allen im selben Bereich. Beim Vergleich der Kennzahlen und
+Skalen ist zu berücksichtigen, dass die Schätzmodelle für die Bittereinheiten mitunter stark
+abweichende Ergebnisse liefern; ein direkter Vergleich ist daher nur bei gleichem Schätzmodell und
+gleicher Skala sinnvoll. Insgesamt dienen die Kennzahlen lediglich der groben Orientierung.
+
+Die Herleitung der Skalen ist in den ausgewerteten Quellen nicht dokumentiert; denkbar ist, dass der
+Bittereindruck typischen Analysewerten der jeweiligen Stile zugeordnet wurde. Der Bezug der Bittereinheiten auf die Stammwürze deckt sich mit
+der historischen Hopfendosierung, die sich nach dem Extraktgehalt der Würze richtete, die Korrektur um den
+Endvergärungsgrad mit dem Befund, dass Süße die Bittere unterdrückt und stärker gehopfte Biere meist
+mit mehr Restextrakt gebraut werden, um die Bittere auszugleichen.
+
+\begingroup
+\sloppy
+\printbibliography[title=Quellen]
+\endgroup
+
+\end{document}
